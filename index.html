@@ -1759,14 +1759,10 @@
         <div class="card-top">
           <div class="badges">
             <span class="badge-num" id="qNum">#01</span>
-            <span class="badge-unit" id="qUnit">Unit 1</span>
           </div>
           <div class="q-tools">
             <button id="btnSpeak" class="tool-btn" type="button" title="Đọc câu hỏi (en-US)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            </button>
-            <button id="btnVi" class="tool-btn" type="button" title="Hiện/ẩn nghĩa tiếng Việt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
             </button>
             <button id="btnFav" class="tool-btn" type="button" title="Đánh dấu câu hỏi yêu thích">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1776,11 +1772,6 @@
 
         <div class="q-stage">
           <h2 id="qen">Loading question...</h2>
-          <div class="qvi-wrap" id="qviWrap">
-            <div class="qvi-inner">
-              <p id="qvi"></p>
-            </div>
-          </div>
           <div class="swipe-hint" aria-hidden="true">↔ Vuốt ngang để đổi câu nhanh</div>
         </div>
 
@@ -1805,7 +1796,6 @@
                       <span id="sampleListenLbl">Nghe đoạn mẫu</span>
                     </button>
                     <button id="btnSampleSpeed" class="sm-btn" type="button" title="Đổi tốc độ đọc">1.0x</button>
-                    <button id="btnSampleVi" class="sm-btn" type="button" title="Hiện/ẩn bản dịch tiếng Việt">Dịch đoạn mẫu</button>
                     <button id="btnSampleCopy" class="sm-btn" type="button" title="Sao chép đoạn mẫu">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                       <span>Sao chép</span>
@@ -1814,12 +1804,6 @@
                 </div>
                 <div class="sample-body">
                   <p id="sampleEn" class="sample-en"></p>
-                  <div id="sampleViWrap" class="sample-vi-wrap">
-                    <div class="sample-vi-inner">
-                      <p id="sampleVi" class="sample-vi"></p>
-                    </div>
-                  </div>
-                  <div class="phrases-wrap" id="samplePhrases"></div>
                 </div>
               </div>
             </div>
@@ -1924,7 +1908,7 @@
       </button>
     </div>
     <div class="drawer-body">
-      <input type="search" class="search-input" id="topicSearch" placeholder="Tìm câu hỏi tiếng Anh hoặc tiếng Việt..." />
+      <input type="search" class="search-input" id="topicSearch" placeholder="Tìm chủ đề hoặc nội dung đoạn mẫu..." />
       <div class="topic-list" id="topicList"></div>
     </div>
   </aside>
@@ -2003,11 +1987,6 @@
       </label>
 
       <label class="toggle-row">
-        <span>Luôn hiện nghĩa tiếng Việt</span>
-        <span class="switch"><input type="checkbox" id="togAlwaysVi" /><span class="slider"></span></span>
-      </label>
-
-      <label class="toggle-row">
         <span>Tự đọc câu hỏi khi chuyển câu</span>
         <span class="switch"><input type="checkbox" id="togAutoRead" /><span class="slider"></span></span>
       </label>
@@ -2025,190 +2004,115 @@
 
   <script>
     /* ==========================================================================
-       1. DATA: 6 UNITS & 20 CURATED ENGLISH SPEAKING TOPICS WITH FULL PARAGRAPHS
+       1. DATA: 20 SPEAKING TOPICS (user-provided questions & sample answers)
        ========================================================================== */
-    const UNITS = [
-      { id: 1, name: 'Unit 1: Daily Life & Habits', short: 'Unit 1', color: 'var(--u1)', bg: 'var(--u1-bg)' },
-      { id: 2, name: 'Unit 2: People & Relationships', short: 'Unit 2', color: 'var(--u2)', bg: 'var(--u2-bg)' },
-      { id: 3, name: 'Unit 3: Travel & Places', short: 'Unit 3', color: 'var(--u3)', bg: 'var(--u3-bg)' },
-      { id: 4, name: 'Unit 4: Hobbies & Entertainment', short: 'Unit 4', color: 'var(--u4)', bg: 'var(--u4-bg)' },
-      { id: 5, name: 'Unit 5: Study & Career', short: 'Unit 5', color: 'var(--u5)', bg: 'var(--u5-bg)' },
-      { id: 6, name: 'Unit 6: Technology & Environment', short: 'Unit 6', color: 'var(--u6)', bg: 'var(--u6-bg)' }
-    ];
-
     const TOPICS = [
-      // Unit 1: Daily Life & Habits (4)
       {
-        id: 1, unit: 1,
-        en: 'Talk about your daily routine.',
-        vi: 'Hãy nói về lịch trình hằng ngày của bạn.',
-        sampleEn: 'On weekdays, I usually wake up at 6:30 a.m. After brushing my teeth and washing my face, I have a quick breakfast and get ready for school. My classes start at 7:30 a.m. and finish at 11:30 a.m. In the afternoon, I do my homework, review my lessons, and sometimes play badminton with my friends. In the evening, I have dinner with my family, watch TV for a little while, and go to bed at around 10:30 p.m.',
-        sampleVi: 'Vào các ngày trong tuần, tôi thường thức dậy lúc 6:30 sáng. Sau khi đánh răng và rửa mặt, tôi ăn sáng nhanh rồi chuẩn bị đi học. Các tiết học của tôi bắt đầu lúc 7:30 sáng và kết thúc lúc 11:30 trưa. Buổi chiều, tôi làm bài tập về nhà, ôn lại bài học và thỉnh thoảng chơi cầu lông với bạn bè. Buổi tối, tôi ăn tối cùng gia đình, xem TV một chút rồi đi ngủ vào khoảng 10:30 tối.',
-        phrases: ['have a quick breakfast', 'get ready for school', 'review my lessons', 'for a little while']
+        "id": 1,
+        "en": "Your favourite family member",
+        "sampleEn": "My favourite family member is my mother. She is 42 years old and very kind. Every day, she cooks delicious meals for our family. I love her because she always listens to me and gives me good advice. In our free time, we often watch TV together."
       },
       {
-        id: 2, unit: 1,
-        en: 'What do you usually do on weekends?',
-        vi: 'Bạn thường làm gì vào cuối tuần?',
-        sampleEn: 'Weekends are my favorite time to slow down and recharge after a busy week. On Saturday mornings, I like to sleep in a little and then help my parents clean the house. In the afternoon, I often meet my friends at a cozy café to chat or study together. On Sundays, my family usually cooks a special meal at home. Before going to bed, I plan my schedule for the upcoming week so I feel well prepared.',
-        sampleVi: 'Cuối tuần là khoảng thời gian yêu thích để tôi sống chậm lại và nạp năng lượng sau một tuần bận rộn. Sáng thứ Bảy, tôi thích ngủ nướng một chút rồi giúp bố mẹ dọn dẹp nhà cửa. Buổi chiều, tôi thường gặp bạn bè ở một quán cà phê ấm cúng để trò chuyện hoặc học nhóm. Chủ nhật, gia đình tôi thường nấu một bữa ăn đặc biệt ở nhà. Trước khi đi ngủ, tôi lên kế hoạch cho tuần mới để cảm thấy sẵn sàng.',
-        phrases: ['slow down and recharge', 'sleep in a little', 'a cozy café', 'well prepared']
+        "id": 2,
+        "en": "Your favourite dish",
+        "sampleEn": "My favourite dish is fried rice. It is simple, cheap, and popular in my country. You make it with rice, eggs, vegetables, and some meat. I love it because it is delicious and very easy to cook in ten minutes. My mother makes the best fried rice."
       },
       {
-        id: 3, unit: 1,
-        en: 'Describe a healthy habit you try to maintain every day.',
-        vi: 'Mô tả một thói quen lành mạnh mà bạn cố gắng duy trì hằng ngày.',
-        sampleEn: 'One healthy habit I try to maintain every day is drinking enough water and walking for at least thirty minutes. Previously, I often felt tired because I spent too much time sitting in front of a screen. Now, I always carry a reusable water bottle and take a brisk walk around the park every late afternoon. This simple routine boosts my energy, improves my mood, and helps me sleep much more deeply at night.',
-        sampleVi: 'Một thói quen lành mạnh tôi cố gắng duy trì mỗi ngày là uống đủ nước và đi bộ ít nhất ba mươi phút. Trước đây, tôi thường cảm thấy mệt mỏi vì ngồi quá lâu trước màn hình. Bây giờ, tôi luôn mang theo bình nước tái sử dụng và đi bộ nhanh quanh công viên mỗi cuối chiều. Thói quen đơn giản này giúp tăng năng lượng, cải thiện tâm trạng và giúp tôi ngủ sâu hơn vào ban đêm.',
-        phrases: ['carry a reusable bottle', 'take a brisk walk', 'boosts my energy', 'sleep more deeply']
+        "id": 3,
+        "en": "A happy childhood memory",
+        "sampleEn": "One of my happiest memories is a summer trip to the beach with my family. I was eight years old. The weather was sunny and the water was blue. My father taught me to swim, and I built a sandcastle with my sister. I will never forget that day."
       },
       {
-        id: 4, unit: 1,
-        en: 'Talk about your favorite traditional dish.',
-        vi: 'Hãy nói về món ăn truyền thống yêu thích của bạn.',
-        sampleEn: 'My favorite traditional dish is Vietnamese beef pho. It is a flavorful noodle soup made with tender slices of beef, soft rice noodles, fresh herbs, and a rich broth simmered for hours. I especially love eating pho on cool mornings with a squeeze of fresh lime and a little chili. Whenever I smell the aroma of pho, it immediately reminds me of warm family breakfasts. It is both comforting and delicious.',
-        sampleVi: 'Món ăn truyền thống yêu thích của tôi là phở bò Việt Nam. Đây là món bún phở đậm đà gồm những lát thịt bò mềm, bánh phở dẻo, rau thơm tươi và nước dùng đậm vị được ninh hàng giờ. Tôi đặc biệt thích ăn phở vào những buổi sáng mát trời với một chút chanh tươi và ớt. Mỗi khi ngửi thấy hương thơm của phở, tôi lại nhớ ngay đến những bữa sáng ấm áp bên gia đình.',
-        phrases: ['flavorful noodle soup', 'rich broth simmered', 'a squeeze of fresh lime', 'comforting and delicious']
-      },
-      // Unit 2: People & Relationships (3)
-      {
-        id: 5, unit: 2,
-        en: 'Talk about your best friend.',
-        vi: 'Hãy nói về người bạn thân nhất của bạn.',
-        sampleEn: 'My best friend is Minh, and we have known each other since primary school. He is very kind, humorous, and always willing to help me whenever I have difficulties with my studies. We share many common interests, such as playing football and listening to pop music. I feel very lucky to have such a supportive and loyal friend in my life.',
-        sampleVi: 'Bạn thân nhất của tôi là Minh, và chúng tôi đã quen nhau từ hồi tiểu học. Cậu ấy rất tốt bụng, hài hước và luôn sẵn sàng giúp đỡ mỗi khi tôi gặp khó khăn trong học tập. Chúng tôi có nhiều sở thích chung như chơi bóng đá và nghe nhạc pop. Tôi cảm thấy rất may mắn khi có một người bạn luôn ủng hộ và trung thành như vậy trong cuộc sống.',
-        phrases: ['since primary school', 'always willing to help', 'share common interests', 'supportive and loyal']
+        "id": 4,
+        "en": "Your experience of learning English",
+        "sampleEn": "I started learning English in primary school. At first, it was very difficult, and I was afraid of making mistakes. Now, I practice every day by watching YouTube videos and listening to English songs. Sometimes I speak with my friends. It is fun and useful for my future."
       },
       {
-        id: 6, unit: 2,
-        en: 'Describe a family member you admire the most.',
-        vi: 'Mô tả một thành viên trong gia đình mà bạn ngưỡng mộ nhất.',
-        sampleEn: 'The family member I admire the most is my mother. She works very hard during the day, yet she still finds time to take care of our family with endless patience and warmth. Whenever I feel stressed or disappointed, she listens to me calmly and gives practical advice. From her, I have learned the value of kindness, responsibility, and never giving up. She is truly my biggest role model.',
-        sampleVi: 'Thành viên trong gia đình mà tôi ngưỡng mộ nhất là mẹ tôi. Ban ngày mẹ làm việc rất chăm chỉ, nhưng mẹ vẫn luôn dành thời gian chăm sóc gia đình với sự kiên nhẫn và ấm áp vô bờ. Mỗi khi tôi căng thẳng hay thất vọng, mẹ đều bình tĩnh lắng nghe và đưa ra lời khuyên thiết thực. Từ mẹ, tôi học được giá trị của lòng tốt, trách nhiệm và không bao giờ bỏ cuộc.',
-        phrases: ['endless patience', 'gives practical advice', 'the value of kindness', 'biggest role model']
+        "id": 5,
+        "en": "A time when you had a great meal at a restaurant",
+        "sampleEn": "Last month, I had a great meal at a BBQ restaurant for my friend’s birthday. The place was clean, and the staff were friendly. We ordered grilled beef, vegetables, and cold drinks. The food was delicious, and the price was good. We talked and laughed a lot."
       },
       {
-        id: 7, unit: 2,
-        en: 'Talk about a teacher who inspired you.',
-        vi: 'Hãy nói về một giáo viên đã truyền cảm hứng cho bạn.',
-        sampleEn: 'A teacher who deeply inspired me is Ms. Lan, my high school English teacher. Before taking her class, I was quite shy and afraid of making mistakes when speaking English. However, she always created a friendly atmosphere and encouraged us to express our ideas freely. She used fun stories, games, and real-life topics in every lesson. Thanks to her support, I gained real confidence and started loving the language.',
-        sampleVi: 'Một giáo viên đã truyền cảm hứng sâu sắc cho tôi là cô Lan, giáo viên tiếng Anh cấp ba của tôi. Trước khi học lớp cô, tôi khá nhút nhát và sợ mắc lỗi khi nói tiếng Anh. Tuy nhiên, cô luôn tạo bầu không khí thân thiện và khuyến khích chúng tôi tự do bày tỏ ý kiến. Nhờ sự động viên của cô, tôi đã thực sự tự tin hơn và bắt đầu yêu thích ngôn ngữ này.',
-        phrases: ['afraid of making mistakes', 'friendly atmosphere', 'express our ideas freely', 'gained real confidence']
-      },
-      // Unit 3: Travel & Places (3)
-      {
-        id: 8, unit: 3,
-        en: 'Describe a memorable trip you have taken.',
-        vi: 'Mô tả một chuyến đi đáng nhớ mà bạn từng trải qua.',
-        sampleEn: 'One of the most memorable trips I have ever taken was to Da Nang with my family last summer. We stayed there for three days and visited many famous places such as My Khe Beach, Ba Na Hills, and the Dragon Bridge. The weather was sunny and warm, and the seafood was delicious. What I loved most was watching the Dragon Bridge breathe fire at night. It was an unforgettable experience.',
-        sampleVi: 'Một trong những chuyến đi đáng nhớ nhất tôi từng trải qua là chuyến đi Đà Nẵng cùng gia đình vào mùa hè năm ngoái. Chúng tôi ở đó ba ngày và ghé thăm nhiều địa điểm nổi tiếng như biển Mỹ Khê, Bà Nà Hills và Cầu Rồng. Thời tiết nắng ấm và hải sản thì vô cùng tươi ngon. Điều tôi thích nhất là xem Cầu Rồng phun lửa vào ban đêm. Đó thật sự là một trải nghiệm khó quên.',
-        phrases: ['most memorable trips', 'famous places', 'breathe fire at night', 'unforgettable experience']
+        "id": 6,
+        "en": "Your ideal home",
+        "sampleEn": "My ideal home is a nice house near the sea. I want it in a quiet place with fresh air and many trees. It will have two floors, two bedrooms, and a big kitchen with all the modern equipment. In the morning, I can drink coffee outside. That would be perfect."
       },
       {
-        id: 9, unit: 3,
-        en: 'Talk about your hometown.',
-        vi: 'Hãy nói về quê hương của bạn.',
-        sampleEn: 'My hometown is a peaceful yet lively place with a wonderful mix of old traditions and modern life. What makes it truly special is the warm hospitality of the local people and the amazing street food available on almost every corner. Visitors can explore historic temples in the morning, relax by the tree-lined lakes in the afternoon, and enjoy bustling night markets in the evening. No matter where I go, I always feel proud of my hometown.',
-        sampleVi: 'Quê hương tôi là một nơi vừa yên bình vừa nhộn nhịp, hòa quyện tuyệt vời giữa nét truyền thống xưa và nhịp sống hiện đại. Điều làm nên sự đặc biệt chính là lòng hiếu khách nồng hậu của người dân địa phương và nền ẩm thực đường phố tuyệt vời ở khắp mọi ngóc ngách. Dù đi đâu, tôi vẫn luôn cảm thấy tự hào về quê hương mình.',
-        phrases: ['mix of old traditions', 'warm hospitality', 'tree-lined lakes', 'bustling night markets']
+        "id": 7,
+        "en": "Your favourite subject at high school",
+        "sampleEn": "My favourite subject at high school was History. Many students thought it was boring, but I really enjoyed it. I liked learning about the past and famous people. My teacher was funny and told great stories in class. Thanks to History, I know more about the world."
       },
       {
-        id: 10, unit: 3,
-        en: 'Describe a place you would like to visit in the future.',
-        vi: 'Mô tả một địa điểm mà bạn muốn đến thăm trong tương lai.',
-        sampleEn: 'In the future, I would love to visit Kyoto in Japan, especially during the autumn season. I have seen many photos of its ancient wooden temples surrounded by bright red and golden maple leaves. I would enjoy walking through traditional streets, tasting authentic matcha desserts, and learning more about Japanese culture. Travelling to Kyoto would be a dream come true for me because it looks both serene and culturally rich.',
-        sampleVi: 'Trong tương lai, tôi rất muốn đến thăm Kyoto ở Nhật Bản, đặc biệt là vào mùa thu. Tôi đã thấy nhiều bức ảnh về những ngôi đền gỗ cổ kính được bao quanh bởi lá phong đỏ rực và vàng óng. Tôi muốn dạo bước trên những con phố truyền thống, thưởng thức các món tráng miệng matcha chính gốc và tìm hiểu thêm về văn hóa Nhật Bản.',
-        phrases: ['during the autumn season', 'ancient wooden temples', 'dream come true', 'culturally rich']
-      },
-      // Unit 4: Hobbies & Entertainment (4)
-      {
-        id: 11, unit: 4,
-        en: 'Talk about your favorite hobby.',
-        vi: 'Hãy nói về sở thích yêu thích nhất của bạn.',
-        sampleEn: 'My favorite hobby is reading books, especially mystery and adventure novels. I usually read for about thirty minutes before going to sleep. Reading helps me relax after a stressful day at school and also expands my vocabulary and knowledge. Whenever I have free time on weekends, I like to visit local bookstores to find interesting new titles.',
-        sampleVi: 'Sở thích yêu thích nhất của tôi là đọc sách, đặc biệt là tiểu thuyết trinh thám và phiêu lưu. Tôi thường đọc khoảng ba mươi phút trước khi đi ngủ. Đọc sách giúp tôi thư giãn sau một ngày học căng thẳng và còn mở rộng vốn từ vựng cùng kiến thức của mình. Mỗi khi có thời gian rảnh vào cuối tuần, tôi thích ghé các hiệu sách địa phương để tìm những tựa sách mới thú vị.',
-        phrases: ['mystery and adventure novels', 'after a stressful day', 'expands my vocabulary', 'local bookstores']
+        "id": 8,
+        "en": "Some tips to improve your memory",
+        "sampleEn": "Here are three simple tips to improve your memory. First, sleep seven to eight hours every night. Second, write important things down in a notebook or on your phone. Third, do exercise and eat healthy food like fish and vegetables. These habits help you remember much better."
       },
       {
-        id: 12, unit: 4,
-        en: 'Describe a movie you really enjoyed watching.',
-        vi: 'Mô tả một bộ phim mà bạn thực sự thích xem.',
-        sampleEn: 'A movie I really enjoyed watching is Coco, an animated film about a young boy named Miguel who dreams of becoming a musician. The movie features stunning colorful visuals, touching songs, and a heartwarming story about family love and remembering our ancestors. Even though it is an animation, its message is meaningful for both children and adults. I laughed, cried a little, and still love listening to its soundtrack today.',
-        sampleVi: 'Một bộ phim tôi thực sự thích xem là Coco, một bộ phim hoạt hình về cậu bé Miguel mơ ước trở thành nhạc sĩ. Bộ phim có hình ảnh rực rỡ tuyệt đẹp, những bài hát chạm đến trái tim và câu chuyện ấm áp về tình cảm gia đình cũng như lòng biết ơn tổ tiên. Dù là phim hoạt hình, thông điệp của phim rất ý nghĩa với cả trẻ em lẫn người lớn.',
-        phrases: ['stunning colorful visuals', 'heartwarming story', 'meaningful for both', 'listening to its soundtrack']
+        "id": 9,
+        "en": "Your current home",
+        "sampleEn": "I live in a small house with my family in the city. It has two bedrooms, a living room, a kitchen, and a bathroom. My favourite place is the living room because we watch TV there together. It is clean, safe, and close to a market and a park."
       },
       {
-        id: 13, unit: 4,
-        en: 'What kind of music do you like listening to?',
-        vi: 'Bạn thích nghe thể loại nhạc nào?',
-        sampleEn: 'I enjoy listening to acoustic pop and gentle lo-fi music, depending on my mood. When I am studying or reading, soft instrumental tracks help me stay focused without distracting me. On the other hand, when I am exercising or commuting, upbeat pop songs instantly lift my spirits. Music is like a daily companion for me because it makes ordinary moments feel much more enjoyable.',
-        sampleVi: 'Tôi thích nghe nhạc pop acoustic và nhạc lo-fi nhẹ nhàng, tùy theo tâm trạng. Khi học bài hoặc đọc sách, những bản nhạc không lời dịu êm giúp tôi tập trung mà không bị phân tâm. Ngược lại, khi tập thể dục hoặc di chuyển, những bài hát pop sôi động giúp tinh thần tôi phấn chấn ngay lập tức. Âm nhạc giống như người bạn đồng hành hằng ngày của tôi vậy.',
-        phrases: ['depending on my mood', 'stay focused', 'lift my spirits', 'a daily companion']
+        "id": 10,
+        "en": "Your future plan(s)",
+        "sampleEn": "I have some simple plans for my future. First, I want to improve my English speaking and listening skills. Second, I want to find a good job to help my parents. After saving money, I would like to travel around Vietnam and maybe visit Japan or Thailand."
       },
       {
-        id: 14, unit: 4,
-        en: 'Talk about a memorable birthday party you had.',
-        vi: 'Hãy kể về một bữa tiệc sinh nhật đáng nhớ của bạn.',
-        sampleEn: 'When I was ten, I had a great birthday party at home. My parents decorated the room with colorful balloons and bought a big chocolate cake. I invited about ten friends from school. We played fun games, sang happy birthday, and ate lots of snacks and candy. My friends gave me nice gifts like books and a teddy bear. My parents also bought me a new bicycle. It was the best birthday of my childhood.',
-        sampleVi: 'Khi tôi mười tuổi, tôi đã có một bữa tiệc sinh nhật tuyệt vời tại nhà. Bố mẹ tôi trang trí căn phòng bằng những quả bóng bay rực rỡ và mua một chiếc bánh sô-cô-la lớn. Tôi mời khoảng mười người bạn ở trường. Chúng tôi chơi trò chơi vui vẻ, hát mừng sinh nhật và ăn rất nhiều đồ ăn vặt. Bạn bè tặng tôi sách và gấu bông, còn bố mẹ mua cho tôi một chiếc xe đạp mới. Đó là sinh nhật tuyệt nhất thời thơ ấu của tôi.',
-        phrases: ['colorful balloons', 'played fun games', 'nice gifts', 'best birthday of my childhood']
-      },
-      // Unit 5: Study & Career (3)
-      {
-        id: 15, unit: 5,
-        en: 'Talk about your favorite subject at school.',
-        vi: 'Hãy nói về môn học yêu thích của bạn ở trường.',
-        sampleEn: 'My favorite subject at school is English because it opens the door to the wider world. Through English, I can watch international films, read articles from different countries, and communicate with people from diverse cultures. I particularly enjoy speaking activities and group discussions in class. Although grammar and pronunciation can sometimes be challenging, practicing a little every day makes the subject both exciting and rewarding.',
-        sampleVi: 'Môn học yêu thích của tôi ở trường là tiếng Anh vì nó mở ra cánh cửa đến với thế giới rộng lớn. Nhờ tiếng Anh, tôi có thể xem phim quốc tế, đọc bài báo từ nhiều quốc gia và giao tiếp với mọi người từ nhiều nền văn hóa khác nhau. Dù ngữ pháp và phát âm đôi khi hơi khó, việc luyện tập một chút mỗi ngày khiến môn học này vừa thú vị vừa bổ ích.',
-        phrases: ['opens the door to', 'diverse cultures', 'group discussions', 'exciting and rewarding']
+        "id": 11,
+        "en": "A traditional Vietnamese dish",
+        "sampleEn": "A famous traditional Vietnamese dish is Pho. It is a soup with rice noodles, beef or chicken, and hot broth. People eat it with fresh herbs, lime, and chili. We often have Pho for breakfast, and you can find it everywhere in Vietnam. It is delicious and healthy."
       },
       {
-        id: 16, unit: 5,
-        en: 'Describe your dream job in the future.',
-        vi: 'Mô tả công việc mơ ước của bạn trong tương lai.',
-        sampleEn: 'My dream job in the future is to become a software developer or digital product designer. I have always been fascinated by how technology can solve everyday problems and make life easier for millions of people. To prepare for this career, I am working hard to improve my English, logical thinking, and teamwork skills. I hope one day to build useful apps that have a positive impact on society.',
-        sampleVi: 'Công việc mơ ước của tôi trong tương lai là trở thành lập trình viên phần mềm hoặc nhà thiết kế sản phẩm số. Tôi luôn bị cuốn hút bởi cách công nghệ có thể giải quyết các vấn đề thường ngày và giúp cuộc sống của hàng triệu người dễ dàng hơn. Để chuẩn bị cho sự nghiệp này, tôi đang nỗ lực cải thiện tiếng Anh, tư duy logic và kỹ năng làm việc nhóm.',
-        phrases: ['solve everyday problems', 'logical thinking', 'teamwork skills', 'positive impact on society']
+        "id": 12,
+        "en": "A goal that you want to achieve",
+        "sampleEn": "My main goal this year is to speak English well. Right now, my English is basic, and I feel shy talking to foreigners. To reach this goal, I practice speaking every day and learn new words. It will help me get a better job and make new friends."
       },
       {
-        id: 17, unit: 5,
-        en: 'How do you usually prepare for an important exam?',
-        vi: 'Bạn thường chuẩn bị như thế nào cho một kỳ thi quan trọng?',
-        sampleEn: 'When preparing for an important exam, I always start at least two weeks in advance so I do not feel overwhelmed. First, I divide the syllabus into small daily topics and make concise summary notes. I also practice with past exam papers to get used to the time limit. Most importantly, I make sure to take short breaks and get enough sleep the night before, because a clear mind helps me perform much better.',
-        sampleVi: 'Khi chuẩn bị cho một kỳ thi quan trọng, tôi luôn bắt đầu trước ít nhất hai tuần để không bị quá tải. Trước tiên, tôi chia đề cương thành các chủ đề nhỏ hằng ngày và ghi chú tóm tắt ngắn gọn. Tôi cũng luyện đề các năm trước để quen với áp lực thời gian. Quan trọng nhất là tôi luôn nghỉ ngắn hợp lý và ngủ đủ giấc trước ngày thi.',
-        phrases: ['two weeks in advance', 'concise summary notes', 'past exam papers', 'a clear mind']
-      },
-      // Unit 6: Technology & Environment (3)
-      {
-        id: 18, unit: 6,
-        en: 'How does the Internet help you in your daily life?',
-        vi: 'Internet giúp ích cho bạn như thế nào trong cuộc sống hằng ngày?',
-        sampleEn: 'The Internet plays an essential role in my daily life, especially for learning and communication. Whenever I do not understand a lesson, I can quickly look up explanations, watch educational videos, or practice English online. It also allows me to stay in touch with relatives who live far away through video calls. Of course, I try to manage my screen time wisely so that technology remains a helpful tool rather than a distraction.',
-        sampleVi: 'Internet đóng vai trò thiết yếu trong cuộc sống hằng ngày của tôi, đặc biệt là trong học tập và giao tiếp. Mỗi khi không hiểu bài, tôi có thể nhanh chóng tra cứu giải thích, xem video giáo dục hoặc luyện tiếng Anh trực tuyến. Nó cũng giúp tôi giữ liên lạc với người thân ở xa qua gọi video. Tất nhiên, tôi luôn cố gắng kiểm soát thời gian dùng màn hình hợp lý.',
-        phrases: ['plays an essential role', 'look up explanations', 'stay in touch with', 'manage my screen time']
+        "id": 13,
+        "en": "A foreign dish you have tried",
+        "sampleEn": "A foreign dish I have tried is pizza from Italy. I first ate it two years ago with my friends at a restaurant. We ordered a seafood pizza with lots of cheese. It was crispy and delicious. Now, I eat pizza once a month when I go out."
       },
       {
-        id: 19, unit: 6,
-        en: 'What can we do to protect the environment?',
-        vi: 'Chúng ta có thể làm gì để bảo vệ môi trường?',
-        sampleEn: 'Protecting the environment starts with small, practical actions that everyone can do every day. For example, we can reduce single-use plastic by bringing our own cloth bags and reusable water bottles when going out. Saving electricity and water at home, sorting household waste, and planting more trees also make a big difference. If every individual takes responsibility, our planet will become much cleaner and greener for future generations.',
-        sampleVi: 'Bảo vệ môi trường bắt đầu từ những hành động nhỏ, thiết thực mà ai cũng có thể làm mỗi ngày. Ví dụ, chúng ta có thể giảm nhựa dùng một lần bằng cách mang theo túi vải và bình nước cá nhân khi ra ngoài. Tiết kiệm điện nước ở nhà, phân loại rác và trồng thêm cây xanh cũng tạo nên khác biệt lớn cho các thế hệ tương lai.',
-        phrases: ['small, practical actions', 'single-use plastic', 'sorting household waste', 'for future generations']
+        "id": 14,
+        "en": "A birthday party you enjoyed when you were a child",
+        "sampleEn": "When I was ten, I had a great birthday party at home. My parents bought colorful balloons and a big chocolate cake. I invited ten school friends. We played fun games, sang songs, and ate lots of candy. My parents also gave me a new dress."
       },
       {
-        id: 20, unit: 6,
-        en: 'Talk about a goal you want to achieve this year.',
-        vi: 'Hãy nói về một mục tiêu bạn muốn đạt được trong năm nay.',
-        sampleEn: 'My biggest goal for this year is to speak English much more fluently and naturally. Right now, I can understand written English quite well, but I sometimes hesitate when I have to answer questions quickly. To reach this goal, I plan to practice speaking aloud for ten minutes every day and learn useful phrases from sample paragraphs. I believe that consistent daily effort will help me achieve real progress by the end of the year.',
-        sampleVi: 'Mục tiêu lớn nhất của tôi trong năm nay là nói tiếng Anh trôi chảy và tự nhiên hơn nhiều. Hiện tại, tôi hiểu tiếng Anh viết khá tốt nhưng đôi khi còn ngập ngừng khi phải trả lời nhanh. Để đạt mục tiêu này, tôi dự định luyện nói thành tiếng mười phút mỗi ngày và học các cụm từ hay từ những đoạn văn mẫu. Tôi tin nỗ lực đều đặn hằng ngày sẽ mang lại tiến bộ rõ rệt.',
-        phrases: ['fluently and naturally', 'practice speaking aloud', 'consistent daily effort', 'achieve real progress']
+        "id": 15,
+        "en": "Your room",
+        "sampleEn": "My room is small, but I love it. The walls are light blue and very relaxing. There is a bed, a desk, a chair, and a wardrobe inside. My desk has a laptop and some books. There is a big window, and I always keep my room clean."
+      },
+      {
+        "id": 16,
+        "en": "A memorable journey or trip you had",
+        "sampleEn": "Last summer, I visited Ha Long Bay with my family for three days. We went by plane. The city was very clean and beautiful. We took a boat tour, ate fresh seafood, and took photos of the limestone islands. The people were friendly, and I want to go back."
+      },
+      {
+        "id": 17,
+        "en": "One activity you like doing in your free time",
+        "sampleEn": "In my free time, I like listening to music. I usually listen in the afternoon after work or study. I listen to music for thirty minutes. I like pop songs and slow songs because they make me feel happy. Sometimes I listen to music with my friends on weekends. It helps me stay healthy and relax."
+      },
+      {
+        "id": 18,
+        "en": "A hobby you enjoy in your free time",
+        "sampleEn": "My favourite hobby is watching movies. I usually watch them on my laptop at home on weekends. I like comedies and action movies because they are fun. Sometimes I watch English movies with subtitles to learn new words. It helps me relax after a busy week."
+      },
+      {
+        "id": 19,
+        "en": "A time when you felt proud of yourself",
+        "sampleEn": "I felt proud of myself when I passed my high school entrance exam. Before the test, I was very worried because it was difficult. I studied hard for months and never gave up. When I got a high score, my parents were very happy. Hard work brings good results."
+      },
+      {
+        "id": 20,
+        "en": "A school you went to in the past",
+        "sampleEn": "The school I went to was my high school. It was a big school far from my house, so I went by motorbike. It had three buildings, many classrooms, and a large yard with trees. The teachers were very kind and helpful. I made many great friends there."
       }
     ];
 
     /* ==========================================================================
        2. STATE & LOCALSTORAGE PERSISTENCE
        ========================================================================== */
-    const LS_KEY = 'vandap_voices_v3';
+    const LS_KEY = 'vandap_voices_v4';
     const DEFAULT_STATE = {
       mode: 'quick',        // quick | prep | order
       filter: 'all',        // all | 1..6 | fav
@@ -2618,8 +2522,7 @@
         const list = TOPICS.filter(t => state.favs.includes(t.id));
         return list.length ? list : TOPICS;
       }
-      const uid = Number(state.filter);
-      return TOPICS.filter(t => t.unit === uid);
+      return TOPICS;
     }
 
     function getCurrentTopic() {
@@ -2630,7 +2533,6 @@
       const wrap = document.getElementById('unitChips');
       const chips = [
         { val: 'all', label: 'Tất cả (20)', color: null },
-        ...UNITS.map(u => ({ val: String(u.id), label: u.short, color: u.color })),
         { val: 'fav', label: `★ Yêu thích (${state.favs.length})`, color: '#f59e0b' }
       ];
       wrap.innerHTML = chips.map(c => `
@@ -2661,20 +2563,10 @@
 
     function renderQuestion() {
       const q = getCurrentTopic();
-      const u = UNITS.find(x => x.id === q.unit) || UNITS[0];
 
       document.getElementById('qNum').textContent = `#${String(q.id).padStart(2, '0')}`;
-      const unitBadge = document.getElementById('qUnit');
-      unitBadge.textContent = u.name;
-      unitBadge.style.background = u.bg;
-      unitBadge.style.color = u.color;
 
       document.getElementById('qen').textContent = q.en;
-      document.getElementById('qvi').textContent = q.vi;
-
-      const showVi = state.settings.alwaysVi || state.showVi;
-      document.getElementById('qviWrap').classList.toggle('show', showVi);
-      document.getElementById('btnVi').classList.toggle('active', showVi);
 
       const favBtn = document.getElementById('btnFav');
       const isFav = state.favs.includes(q.id);
@@ -2684,17 +2576,11 @@
       // Render full-paragraph sample answer panel
       stopSampleSpeech();
       document.getElementById('sampleEn').textContent = q.sampleEn;
-      document.getElementById('sampleVi').textContent = q.sampleVi;
-      document.getElementById('samplePhrases').innerHTML =
-        '<span class="phrases-lbl">Từ vựng nổi bật:</span>' +
-        q.phrases.map(p => `<span class="phrase-pill">${escapeHtml(p)}</span>`).join('');
 
       document.getElementById('sampleArea').classList.toggle('open', !!state.sampleOpen);
       document.getElementById('btnToggleSample').setAttribute('aria-expanded', String(!!state.sampleOpen));
       document.getElementById('sampleToggleLabel').textContent = state.sampleOpen ? 'Ẩn đoạn gợi ý mẫu' : 'Xem đoạn gợi ý mẫu';
 
-      document.getElementById('sampleViWrap').classList.toggle('show', !!state.sampleViOpen);
-      document.getElementById('btnSampleVi').classList.toggle('active', !!state.sampleViOpen);
       document.getElementById('btnSampleSpeed').textContent = state.sampleRate === 0.85 ? '0.85x' : '1.0x';
 
       document.getElementById('drawLabel').textContent = state.mode === 'order' ? 'Câu tiếp theo' : 'Quay câu mới';
@@ -2746,13 +2632,10 @@
       const qStageEl = document.querySelector('#cue .q-stage');
       const qenEl = document.getElementById('qen');
       const qNumEl = document.getElementById('qNum');
-      const qUnitEl = document.getElementById('qUnit');
       const diceEl = document.getElementById('diceIcon');
       const btnDrawEl = document.getElementById('btnDraw');
       const sampleBodyEl = document.querySelector('#sampleArea .sample-body');
       const sampleEnEl = document.getElementById('sampleEn');
-      const sampleViEl = document.getElementById('sampleVi');
-      const samplePhrasesEl = document.getElementById('samplePhrases');
       const btnToggleSampleEl = document.getElementById('btnToggleSample');
       const sampleToggleLblEl = document.getElementById('sampleToggleLabel');
       const spinPillEl = document.getElementById('spinPill');
@@ -2769,8 +2652,6 @@
         triggerAnimClass(qNumEl, 'slot-pop');
         if (state.sampleOpen) {
           triggerAnimClass(sampleEnEl, 'order-slide');
-          triggerAnimClass(samplePhrasesEl, 'order-slide');
-          if (state.sampleViOpen) triggerAnimClass(sampleViEl, 'order-slide');
         }
         sfx.pop();
         if (state.settings.autoRead) speakCurrentQuestion();
@@ -2797,7 +2678,6 @@
       cueEl.classList.add('spinning');
       diceEl.classList.add('rolling');
       btnDrawEl.classList.add('is-spinning');
-      document.getElementById('qviWrap').classList.remove('show');
 
       // Engage spotlight focus on the spinning question card
       spinPillEl.classList.remove('done');
@@ -2820,7 +2700,6 @@
           // Pick a different random preview topic for each frame of the reel
           const previewPool = pool.filter(t => t.id !== lastShownId);
           const rnd = previewPool[Math.floor(Math.random() * previewPool.length)] || pool[0];
-          const u = UNITS.find(x => x.id === rnd.unit) || UNITS[0];
           lastShownId = rnd.id;
 
           const dur = delays[step];
@@ -2832,9 +2711,6 @@
 
           qenEl.textContent = rnd.en;
           qNumEl.textContent = `#${String(rnd.id).padStart(2, '0')}`;
-          qUnitEl.textContent = u.name;
-          qUnitEl.style.background = u.bg;
-          qUnitEl.style.color = u.color;
 
           triggerAnimClass(qenEl, 'slot-tick');
           triggerAnimClass(qNumEl, 'slot-pop');
@@ -2846,19 +2722,6 @@
             sampleEnEl.textContent = rnd.sampleEn;
             triggerAnimClass(sampleEnEl, 'slot-tick');
 
-            samplePhrasesEl.style.setProperty('--slot-dur', durStr);
-            samplePhrasesEl.style.setProperty('--slot-blur', blurPx);
-            samplePhrasesEl.innerHTML =
-              '<span class="phrases-lbl">Từ vựng nổi bật:</span>' +
-              rnd.phrases.map(p => `<span class="phrase-pill">${escapeHtml(p)}</span>`).join('');
-            triggerAnimClass(samplePhrasesEl, 'slot-tick');
-
-            if (state.sampleViOpen) {
-              sampleViEl.style.setProperty('--slot-dur', durStr);
-              sampleViEl.style.setProperty('--slot-blur', blurPx);
-              sampleViEl.textContent = rnd.sampleVi;
-              triggerAnimClass(sampleViEl, 'slot-tick');
-            }
           } else {
             // Even while collapsed, roll a clean snippet inside the toggle button
             const rawSnippet = rnd.sampleEn.replace(/\s+/g, ' ').trim();
@@ -2895,13 +2758,10 @@
 
         triggerAnimClass(qenEl, 'slot-land');
         triggerAnimClass(qNumEl, 'slot-pop');
-        triggerAnimClass(qUnitEl, 'slot-pop');
         triggerAnimClass(cueEl, 'landed');
 
         if (state.sampleOpen) {
           triggerAnimClass(sampleEnEl, 'slot-land');
-          triggerAnimClass(samplePhrasesEl, 'slot-land');
-          if (state.sampleViOpen) triggerAnimClass(sampleViEl, 'slot-land');
         } else {
           triggerAnimClass(btnToggleSampleEl, 'slot-land');
         }
@@ -3239,25 +3099,20 @@
       document.getElementById('progSummary').textContent = `${doneTotal}/${TOPICS.length} câu`;
 
       const listEl = document.getElementById('progList');
-      listEl.innerHTML = UNITS.map(u => {
-        const items = TOPICS.filter(t => t.unit === u.id);
-        const done = items.filter(t => (state.counts[t.id] || 0) > 0).length;
-        const pct = Math.round((done / items.length) * 100);
-        return `
-          <div class="prog-row">
-            <span class="prog-name">${escapeHtml(u.name)}</span>
-            <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${u.color}"></div></div>
-            <span class="prog-val">${done}/${items.length}</span>
-          </div>
-        `;
-      }).join('');
+      const pct = Math.round((doneTotal / TOPICS.length) * 100);
+      listEl.innerHTML = `
+        <div class="prog-row">
+          <span class="prog-name">20 chủ đề đã luyện</span>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:var(--primary-1)"></div></div>
+          <span class="prog-val">${doneTotal}/${TOPICS.length}</span>
+        </div>`;
     }
 
     function renderTopicList(query = '') {
       const wrap = document.getElementById('topicList');
       const q = (query || '').trim().toLowerCase();
       const list = TOPICS.filter(t =>
-        !q || t.en.toLowerCase().includes(q) || t.vi.toLowerCase().includes(q)
+        !q || t.en.toLowerCase().includes(q) || t.sampleEn.toLowerCase().includes(q)
       );
 
       if (!list.length) {
@@ -3266,15 +3121,13 @@
       }
 
       wrap.innerHTML = list.map(t => {
-        const u = UNITS.find(x => x.id === t.unit) || UNITS[0];
         const cnt = state.counts[t.id] || 0;
         const fav = state.favs.includes(t.id);
         return `
           <div class="topic-item ${t.id === state.currentId ? 'current' : ''}" data-pick="${t.id}">
-            <span class="topic-num" style="background:${u.bg};color:${u.color}">#${String(t.id).padStart(2, '0')}</span>
+            <span class="topic-num" style="background:var(--primary-soft);color:var(--primary-2)">#${String(t.id).padStart(2, '0')}</span>
             <div class="topic-main">
               <div class="topic-en">${escapeHtml(t.en)}</div>
-              <div class="topic-vi">${escapeHtml(t.vi)}</div>
               <button class="topic-preview-btn" type="button" data-preview="${t.id}">Xem đoạn mẫu</button>
               <div class="topic-preview-box">${escapeHtml(t.sampleEn)}</div>
             </div>
@@ -3332,7 +3185,6 @@
       setSegActive('setTheme', state.settings.theme);
 
       document.getElementById('togSound').checked = state.settings.sound;
-      document.getElementById('togAlwaysVi').checked = state.settings.alwaysVi;
       document.getElementById('togAutoRead').checked = state.settings.autoRead;
       document.getElementById('togPreferNew').checked = state.settings.preferNew;
     }
@@ -3421,11 +3273,6 @@
     wireSeg('setTheme', val => { state.settings.theme = val; saveState(); applyTheme(); });
 
     document.getElementById('togSound').addEventListener('change', e => { state.settings.sound = e.target.checked; saveState(); });
-    document.getElementById('togAlwaysVi').addEventListener('change', e => {
-      state.settings.alwaysVi = e.target.checked;
-      saveState();
-      renderQuestion();
-    });
     document.getElementById('togAutoRead').addEventListener('change', e => { state.settings.autoRead = e.target.checked; saveState(); });
     document.getElementById('togPreferNew').addEventListener('change', e => { state.settings.preferNew = e.target.checked; saveState(); });
 
@@ -3478,15 +3325,6 @@
     });
 
     document.getElementById('btnSpeak').addEventListener('click', speakCurrentQuestion);
-    document.getElementById('btnVi').addEventListener('click', () => {
-      if (state.settings.alwaysVi) {
-        showToast('Đang bật chế độ luôn hiện nghĩa tiếng Việt trong Cài đặt.');
-        return;
-      }
-      state.showVi = !state.showVi;
-      saveState();
-      renderQuestion();
-    });
 
     document.getElementById('btnFav').addEventListener('click', e => {
       const id = state.currentId;
@@ -3522,12 +3360,6 @@
         stopSampleSpeech();
         toggleSampleSpeech();
       }
-    });
-    document.getElementById('btnSampleVi').addEventListener('click', () => {
-      state.sampleViOpen = !state.sampleViOpen;
-      saveState();
-      document.getElementById('sampleViWrap').classList.toggle('show', state.sampleViOpen);
-      document.getElementById('btnSampleVi').classList.toggle('active', state.sampleViOpen);
     });
     document.getElementById('btnSampleCopy').addEventListener('click', copySampleParagraph);
 
