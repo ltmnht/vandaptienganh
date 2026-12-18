@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Vấn Đáp Voices — Luyện phản xạ nói tiếng Anh theo đoạn mẫu</title>
-  <meta name="theme-color" content="#0ea5e9" />
+  <title>Vấn Đáp Voices — Luyện phản xạ nói tiếng Anh siêu dễ thương</title>
+  <meta id="metaThemeColor" name="theme-color" content="#f472b6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vấn Đáp Voices" />
@@ -13,87 +13,109 @@
   <link id="appManifest" rel="manifest" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Rounded cute typography with full Vietnamese diacritic support -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS — LIGHT (AIRY SKY-BLUE) & DARK (MIDNIGHT SAPPHIRE)
+       1. DESIGN TOKENS — KAWAII STRAWBERRY MILK (LIGHT) & LAVENDER STARLIGHT (DARK)
        ========================================================================== */
     :root {
-      --bg: #eef5ff;
-      --bg-card: rgba(255, 255, 255, 0.78);
-      --bg-card-solid: #ffffff;
-      --bg-subtle: rgba(226, 238, 255, 0.72);
-      --border: rgba(59, 130, 246, 0.16);
-      --border-strong: rgba(59, 130, 246, 0.34);
+      --bg: #fff5f9;
+      --bg-mesh:
+        radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.62) 0%, transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(186, 230, 253, 0.62) 0%, transparent 42%),
+        radial-gradient(circle at 82% 88%, rgba(221, 214, 254, 0.56) 0%, transparent 44%),
+        radial-gradient(circle at 16% 84%, rgba(254, 240, 138, 0.42) 0%, transparent 38%);
+      --dot-color: rgba(244, 114, 182, 0.14);
 
-      --text: #0f172a;
-      --text-2: #334155;
-      --text-3: #64748b;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #fffafd;
+      --bg-subtle: rgba(253, 235, 244, 0.78);
+      --bg-sky-soft: rgba(224, 242, 254, 0.72);
+      --bg-lilac-soft: rgba(237, 233, 254, 0.74);
 
-      --primary-1: #0ea5e9;
-      --primary-2: #2563eb;
-      --primary-grad: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-      --primary-soft: rgba(14, 165, 233, 0.13);
+      --border: rgba(244, 114, 182, 0.24);
+      --border-dashed: rgba(244, 114, 182, 0.32);
+      --border-strong: rgba(236, 72, 153, 0.46);
+
+      --text: #3d2c4a;
+      --text-2: #604870;
+      --text-3: #8c729e;
+
+      --primary-1: #f472b6;
+      --primary-2: #ec4899;
+      --primary-deep: #db2777;
+      --accent-sky: #38bdf8;
+      --accent-lilac: #a78bfa;
+      --accent-peach: #fb923c;
+      --accent-butter: #fbbf24;
+      --accent-mint: #34d399;
+
+      --primary-grad: linear-gradient(135deg, #fb7185 0%, #f472b6 50%, #a78bfa 100%);
+      --candy-grad: linear-gradient(90deg, #fda4af 0%, #f472b6 30%, #c084fc 65%, #7dd3fc 100%);
+      --primary-soft: rgba(244, 114, 182, 0.16);
+      --btn-lip-primary: #be185d;
+      --btn-lip-soft: rgba(236, 72, 153, 0.18);
 
       --success: #10b981;
       --warn: #f59e0b;
-      --danger: #ef4444;
+      --danger: #fb7185;
 
-      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 14px 36px rgba(37, 99, 235, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 24px 60px rgba(37, 99, 235, 0.16);
+      --shadow-sm: 0 6px 18px rgba(236, 72, 153, 0.08), 0 2px 6px rgba(124, 58, 237, 0.05);
+      --shadow-md: 0 16px 36px rgba(244, 114, 182, 0.14), 0 4px 12px rgba(139, 92, 246, 0.06);
+      --shadow-lg: 0 24px 60px rgba(190, 24, 93, 0.18);
 
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
       --radius-pill: 999px;
 
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Unit color palette */
-      --u1: #0284c7; --u1-bg: rgba(2, 132, 199, 0.12);
-      --u2: #db2777; --u2-bg: rgba(219, 39, 119, 0.12);
-      --u3: #059669; --u3-bg: rgba(5, 150, 105, 0.12);
-      --u4: #d97706; --u4-bg: rgba(217, 119, 6, 0.12);
-      --u5: #7c3aed; --u5-bg: rgba(124, 58, 237, 0.12);
-      --u6: #0d9488; --u6-bg: rgba(13, 148, 136, 0.12);
-
-      --q-size: clamp(1.32rem, 2.7vw, 1.88rem);
+      --q-size: clamp(1.38rem, 2.8vw, 1.94rem);
     }
 
     html[data-theme="dark"] {
-      --bg: #071124;
-      --bg-card: rgba(15, 28, 56, 0.74);
-      --bg-card-solid: #0f1d3a;
-      --bg-subtle: rgba(23, 42, 82, 0.72);
-      --border: rgba(96, 165, 250, 0.18);
-      --border-strong: rgba(96, 165, 250, 0.38);
+      --bg: #181126;
+      --bg-mesh:
+        radial-gradient(circle at 14% 12%, rgba(236, 72, 153, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 80% 86%, rgba(167, 139, 250, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.10) 0%, transparent 38%);
+      --dot-color: rgba(249, 168, 212, 0.11);
 
-      --text: #f1f5f9;
-      --text-2: #cbd5e1;
-      --text-3: #94a3b8;
+      --bg-card: rgba(38, 27, 58, 0.84);
+      --bg-card-solid: #261b3a;
+      --bg-subtle: rgba(59, 41, 88, 0.72);
+      --bg-sky-soft: rgba(30, 58, 95, 0.45);
+      --bg-lilac-soft: rgba(76, 51, 118, 0.46);
 
-      --primary-1: #38bdf8;
-      --primary-2: #60a5fa;
-      --primary-grad: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
-      --primary-soft: rgba(56, 189, 248, 0.15);
+      --border: rgba(249, 168, 212, 0.24);
+      --border-dashed: rgba(249, 168, 212, 0.28);
+      --border-strong: rgba(244, 114, 182, 0.50);
 
-      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.42);
-      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+      --text: #fdf2f8;
+      --text-2: #e7d6f5;
+      --text-3: #b79fd0;
 
-      --u1: #38bdf8; --u1-bg: rgba(56, 189, 248, 0.16);
-      --u2: #f472b6; --u2-bg: rgba(244, 114, 182, 0.16);
-      --u3: #34d399; --u3-bg: rgba(52, 211, 153, 0.16);
-      --u4: #fbbf24; --u4-bg: rgba(251, 191, 36, 0.16);
-      --u5: #a78bfa; --u5-bg: rgba(167, 139, 250, 0.16);
-      --u6: #2dd4bf; --u6-bg: rgba(45, 212, 191, 0.16);
+      --primary-1: #f9a8d4;
+      --primary-2: #f472b6;
+      --primary-deep: #f9a8d4;
+      --primary-grad: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+      --candy-grad: linear-gradient(90deg, #fda4af 0%, #f9a8d4 35%, #c4b5fd 70%, #7dd3fc 100%);
+      --primary-soft: rgba(244, 114, 182, 0.20);
+      --btn-lip-primary: #831843;
+      --btn-lip-soft: rgba(0, 0, 0, 0.34);
+
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(249, 168, 212, 0.08);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.60);
     }
 
-    html[data-font="sm"] { --q-size: clamp(1.14rem, 2.2vw, 1.54rem); }
-    html[data-font="md"] { --q-size: clamp(1.32rem, 2.7vw, 1.88rem); }
-    html[data-font="lg"] { --q-size: clamp(1.52rem, 3.2vw, 2.22rem); }
+    html[data-font="sm"] { --q-size: clamp(1.18rem, 2.3vw, 1.58rem); }
+    html[data-font="md"] { --q-size: clamp(1.38rem, 2.8vw, 1.94rem); }
+    html[data-font="lg"] { --q-size: clamp(1.56rem, 3.3vw, 2.26rem); }
 
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -104,13 +126,18 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(var(--dot-color) 1.5px, transparent 1.5px),
+        var(--bg-mesh);
+      background-size: 24px 24px, 100% 100%;
+      background-attachment: fixed;
       color: var(--text);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
-      transition: background 0.35s var(--smooth), color 0.3s var(--smooth);
+      transition: background-color 0.35s var(--smooth), color 0.3s var(--smooth);
     }
 
     button, input, label {
@@ -118,7 +145,7 @@
     }
 
     /* ==========================================================================
-       2. AMBIENT AURORA BACKGROUND & PARTICLES CANVAS
+       2. DREAMY PASTEL BACKGROUND, CLOUDS, SPARKLES & PARTICLES CANVAS
        ========================================================================== */
     .aurora {
       position: fixed;
@@ -130,18 +157,58 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+      filter: blur(78px);
+      opacity: 0.48;
+      animation: floatOrb 16s ease-in-out infinite alternate;
     }
-    html[data-theme="dark"] .orb { opacity: 0.28; }
-    .orb-1 { width: 460px; height: 460px; background: #38bdf8; top: -140px; left: -100px; }
-    .orb-2 { width: 420px; height: 420px; background: #818cf8; bottom: -140px; right: -80px; animation-delay: -6s; }
-    .orb-3 { width: 320px; height: 320px; background: #34d399; top: 45%; left: 55%; animation-delay: -11s; }
+    html[data-theme="dark"] .orb { opacity: 0.25; }
+    .orb-1 { width: 420px; height: 420px; background: #fbcfe8; top: -120px; left: -90px; }
+    .orb-2 { width: 400px; height: 400px; background: #c4b5fd; bottom: -120px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 320px; height: 320px; background: #bae6fd; top: 38%; left: 60%; animation-delay: -9s; }
+    .orb-4 { width: 250px; height: 250px; background: #fef08a; bottom: 16%; left: -40px; animation-delay: -12s; opacity: 0.35; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, -35px) scale(1.12); }
+      100% { transform: translate(32px, -28px) scale(1.1); }
+    }
+
+    /* Subtle drifting clouds & twinkling stars */
+    .kawaii-sky {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-cloud {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.72);
+      filter: drop-shadow(0 8px 18px rgba(244, 114, 182, 0.12));
+      animation: driftCloud 24s ease-in-out infinite alternate;
+    }
+    html[data-theme="dark"] .bg-cloud {
+      color: rgba(196, 181, 253, 0.12);
+      filter: none;
+    }
+    .bg-cloud.c1 { top: 8%; left: 4%; width: 110px; animation-duration: 22s; }
+    .bg-cloud.c2 { top: 20%; right: 3%; width: 132px; animation-duration: 28s; animation-delay: -8s; }
+    .bg-cloud.c3 { bottom: 12%; left: 6%; width: 96px; animation-duration: 26s; animation-delay: -12s; }
+    @keyframes driftCloud {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(26px, -10px); }
+    }
+
+    .bg-twinkle {
+      position: absolute;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .bg-twinkle.t1 { top: 14%; left: 22%; width: 18px; color: #f472b6; opacity: 0.5; animation-delay: 0s; }
+    .bg-twinkle.t2 { top: 32%; right: 14%; width: 22px; color: #a78bfa; opacity: 0.5; animation-delay: 1.1s; }
+    .bg-twinkle.t3 { bottom: 26%; right: 20%; width: 16px; color: #38bdf8; opacity: 0.5; animation-delay: 2.2s; }
+    .bg-twinkle.t4 { bottom: 38%; left: 10%; width: 15px; color: #fbbf24; opacity: 0.65; animation-delay: 0.7s; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.25; }
+      50% { transform: scale(1.18) rotate(18deg); opacity: 0.85; }
     }
 
     #fxCanvas {
@@ -152,16 +219,16 @@
     }
 
     /* ==========================================================================
-       3. APP SHELL & GLASS CARDS
+       3. APP SHELL & SOFT MARSHMALLOW CARDS
        ========================================================================== */
     .app {
       width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding: 20px 18px 44px;
+      padding: 20px 18px 48px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 17px;
       position: relative;
     }
 
@@ -169,28 +236,28 @@
       background: var(--bg-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
     }
 
     /* Focus Mode dims non-essential chrome while speaking */
     body.focus .hide-on-focus {
-      opacity: 0.22;
+      opacity: 0.26;
       pointer-events: none;
-      filter: blur(1px);
+      filter: blur(1.2px);
       transition: opacity 0.35s, filter 0.35s;
     }
     .hide-on-focus {
       transition: opacity 0.35s, filter 0.35s;
     }
 
-    /* Spin Focus Spotlight — dims & blurs background while focusing #cue */
+    /* Spin Focus Spotlight */
     #spinBackdrop {
       position: fixed;
       inset: 0;
       z-index: 46;
-      background: radial-gradient(ellipse 68% 52% at 50% 46%, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.56) 74%);
+      background: radial-gradient(ellipse 70% 54% at 50% 46%, rgba(244, 114, 182, 0.22), rgba(61, 44, 74, 0.50) 74%);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
@@ -198,7 +265,7 @@
       transition: opacity 0.32s var(--smooth);
     }
     html[data-theme="dark"] #spinBackdrop {
-      background: radial-gradient(ellipse 68% 52% at 50% 46%, rgba(56, 189, 248, 0.2), rgba(2, 6, 23, 0.78) 74%);
+      background: radial-gradient(ellipse 70% 54% at 50% 46%, rgba(244, 114, 182, 0.22), rgba(14, 9, 26, 0.78) 74%);
     }
     body.spin-focus #spinBackdrop {
       opacity: 1;
@@ -209,42 +276,49 @@
       position: fixed;
       top: max(16px, env(safe-area-inset-top));
       left: 50%;
-      transform: translate(-50%, -18px) scale(0.94);
+      transform: translate(-50%, -18px) scale(0.92);
       z-index: 52;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
+      gap: 9px;
+      padding: 9px 18px;
       border-radius: var(--radius-pill);
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      color: #f8fafc;
-      font-size: 0.8rem;
-      font-weight: 700;
+      background: rgba(255, 250, 253, 0.96);
+      border: 2px solid rgba(244, 114, 182, 0.55);
+      color: #be185d;
+      font-size: 0.84rem;
+      font-weight: 800;
       letter-spacing: 0.01em;
       white-space: nowrap;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.34);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.24);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s var(--smooth), transform 0.34s var(--spring), border-color 0.25s;
+      transition: opacity 0.28s var(--smooth), transform 0.34s var(--spring), border-color 0.25s, background 0.25s, color 0.25s;
+    }
+    html[data-theme="dark"] #spinPill {
+      background: rgba(38, 27, 58, 0.96);
+      color: #fbcfe8;
     }
     #spinPill.done {
-      border-color: rgba(16, 185, 129, 0.65);
+      border-color: rgba(52, 211, 153, 0.72);
+      background: #ecfdf5;
+      color: #047857;
+    }
+    html[data-theme="dark"] #spinPill.done {
       background: rgba(6, 78, 59, 0.92);
+      color: #a7f3d0;
     }
     body.spin-focus #spinPill {
       opacity: 1;
       transform: translate(-50%, 0) scale(1);
     }
     .spin-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
-      animation: spinDotPulse 0.65s ease-in-out infinite alternate;
+      background: #f472b6;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.85);
+      animation: spinDotPulse 0.55s ease-in-out infinite alternate;
     }
     #spinPill.done .spin-dot {
       background: #34d399;
@@ -253,28 +327,30 @@
     }
     @keyframes spinDotPulse {
       from { transform: scale(0.75); opacity: 0.65; }
-      to { transform: scale(1.22); opacity: 1; }
+      to { transform: scale(1.28); opacity: 1; }
     }
 
     /* ==========================================================================
-       4. HEADER & ANIMATED SVG MASCOT
+       4. HEADER & KAWAII MOCHI BUNNY MASCOT
        ========================================================================== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 6px 2px;
+      padding: 8px 2px 2px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       min-width: 0;
+      position: relative;
     }
     .mascot-wrap {
-      width: 50px;
-      height: 50px;
+      position: relative;
+      width: 58px;
+      height: 58px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -282,44 +358,122 @@
       user-select: none;
       transition: transform 0.3s var(--spring);
     }
-    .mascot-wrap:hover { transform: scale(1.08) rotate(-4deg); }
-    .mascot-svg { width: 100%; height: 100%; overflow: visible; }
+    .mascot-wrap:hover { transform: scale(1.09) rotate(-4deg); }
+    .mascot-wrap:active { transform: scale(0.92, 0.86) translateY(2px); }
+    .mascot-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 12px rgba(244, 114, 182, 0.24)); }
     .mascot-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 15px;
-      border: 1.5px solid var(--border-strong);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      border-radius: 20px;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 2.5px rgba(244, 114, 182, 0.48), 0 8px 18px rgba(236, 72, 153, 0.22);
       display: block;
     }
-    .mascot-wrap[data-state="idle"] .m-body { animation: mFloat 3.2s ease-in-out infinite; }
-    .mascot-wrap[data-state="spin"] .m-body { animation: mSpin 0.45s linear infinite; }
-    .mascot-wrap[data-state="prep"] .m-body { animation: mTilt 1.8s ease-in-out infinite; }
-    .mascot-wrap[data-state="speak"] .m-body { animation: mPulse 0.9s ease-in-out infinite; }
-    .mascot-wrap[data-state="done"] .m-body { animation: mJump 0.55s var(--spring) infinite; }
+    html[data-theme="dark"] .mascot-img {
+      border-color: #261b3a;
+      box-shadow: 0 0 0 2.5px rgba(249, 168, 212, 0.52), 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+    .mascot-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      color: #f472b6;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(236, 72, 153, 0.24);
+      pointer-events: none;
+      animation: badgeSparkle 2.4s ease-in-out infinite;
+    }
+    html[data-theme="dark"] .mascot-badge { background: #3b2958; color: #f9a8d4; }
+    @keyframes badgeSparkle {
+      0%, 100% { transform: scale(0.95) rotate(-6deg); }
+      50% { transform: scale(1.16) rotate(8deg); }
+    }
 
-    @keyframes mFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes mSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes mTilt { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-    @keyframes mPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-    @keyframes mJump { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.06); } }
+    /* Kawaii Speech Bubble when tapping mascot */
+    .mascot-bubble {
+      position: absolute;
+      left: 62px;
+      top: -12px;
+      z-index: 30;
+      padding: 6px 12px;
+      border-radius: 16px 16px 16px 4px;
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px) scale(0.84);
+      transition: opacity 0.26s var(--smooth), transform 0.34s var(--spring);
+    }
+    .mascot-bubble.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Blinking animation for fallback bunny SVG */
+    .m-eye-group {
+      transform-origin: center 33px;
+      animation: mBlink 4.6s ease-in-out infinite;
+    }
+    @keyframes mBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+
+    .mascot-wrap[data-state="idle"] .m-body { animation: mFloat 3.1s ease-in-out infinite; }
+    .mascot-wrap[data-state="spin"] .m-body { animation: mSpin 0.55s ease-in-out infinite; }
+    .mascot-wrap[data-state="prep"] .m-body { animation: mTilt 1.6s ease-in-out infinite; }
+    .mascot-wrap[data-state="speak"] .m-body { animation: mPulse 0.85s ease-in-out infinite; }
+    .mascot-wrap[data-state="done"] .m-body { animation: mJump 0.52s var(--spring) infinite; }
+
+    @keyframes mFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes mSpin { 0% { transform: rotate(0deg) scale(1.04); } 50% { transform: rotate(180deg) scale(0.96); } 100% { transform: rotate(360deg) scale(1.04); } }
+    @keyframes mTilt { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    @keyframes mPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes mJump { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.08, 0.94); } }
 
     .brand-text h1 {
       margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.28rem;
+      font-weight: 900;
       letter-spacing: -0.02em;
       background: var(--primary-grad);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
+    .brand-heart {
+      width: 17px;
+      height: 17px;
+      color: #f472b6;
+      flex-shrink: 0;
+      animation: tinyHeartBeat 2.2s ease-in-out infinite;
+    }
+    @keyframes tinyHeartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.22); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.16); }
+      56% { transform: scale(1); }
+    }
     .brand-text p {
       margin: 2px 0 0;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-3);
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .header-actions {
@@ -333,29 +487,34 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      height: 40px;
-      padding: 0 13px;
+      height: 42px;
+      padding: 0 15px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--bg-card);
       backdrop-filter: blur(12px);
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.2s var(--spring), background 0.2s, border-color 0.2s, color 0.2s;
+      box-shadow: 0 3px 0 var(--btn-lip-soft), var(--shadow-sm);
+      transition: transform 0.2s var(--spring), background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
     }
     .icon-btn:hover {
       border-color: var(--border-strong);
-      color: var(--primary-2);
-      transform: translateY(-1px);
+      color: var(--primary-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--btn-lip-soft), var(--shadow-sm);
     }
-    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 1px 0 var(--btn-lip-soft);
+    }
     .icon-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     /* ==========================================================================
-       5. MODE SWITCHER & UNIT FILTER CHIPS
+       5. MODE SWITCHER & CUTE PILL CHIPS
        ========================================================================== */
     .controls-bar {
       display: flex;
@@ -368,26 +527,27 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      padding: 4px;
+      padding: 5px;
       border-radius: var(--radius-pill);
       background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       user-select: none;
     }
     .seg-pill {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 4px;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
       border-radius: var(--radius-pill);
       background: var(--bg-card-solid);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 3px 0 rgba(244, 114, 182, 0.16), 0 4px 12px rgba(236, 72, 153, 0.10);
       transition: transform 0.34s var(--spring), width 0.34s var(--spring);
       pointer-events: none;
     }
     html[data-theme="dark"] .seg-pill {
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(244, 114, 182, 0.24);
+      border: 1.5px solid rgba(249, 168, 212, 0.38);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
     }
     .seg-btn {
       position: relative;
@@ -397,20 +557,20 @@
       padding: 8px 12px;
       border-radius: var(--radius-pill);
       font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       color: var(--text-3);
       cursor: pointer;
       transition: color 0.2s;
       white-space: nowrap;
     }
-    .seg-btn.active { color: var(--primary-2); }
-    html[data-theme="dark"] .seg-btn.active { color: #e0f2fe; }
+    .seg-btn.active { color: var(--primary-deep); }
+    html[data-theme="dark"] .seg-btn.active { color: #fce7f3; }
 
     .unit-chips {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       overflow-x: auto;
       padding: 2px 2px 6px;
       scrollbar-width: none;
@@ -424,60 +584,122 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 32px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 15px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--bg-card);
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.77rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.2s var(--spring), background 0.2s, border-color 0.2s, color 0.2s;
+      box-shadow: 0 3px 0 var(--btn-lip-soft);
+      transition: transform 0.2s var(--spring), background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
     }
-    .chip:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .chip:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-lip-soft); }
     .chip.active {
       background: var(--primary-grad);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 4px 0 rgba(190, 24, 93, 0.36), 0 8px 18px rgba(236, 72, 153, 0.26);
+      text-shadow: 0 1px 2px rgba(131, 24, 67, 0.2);
     }
     .chip-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
     }
     .chip.active .chip-dot { background: #fff !important; }
 
     /* ==========================================================================
-       6. KINETIC QUESTION CARD (#cue)
+       6. KAWAII NOTEBOOK QUESTION CARD (#cue) WITH WASHI-TAPE STICKER
        ========================================================================== */
     #cue {
+      position: relative;
       perspective: 1100px;
-      scroll-margin-top: 66px;
+      scroll-margin-top: 72px;
+      margin-top: 6px;
       transition: transform 0.35s var(--smooth);
     }
+    /* Diagonal pastel striped washi tape stuck on top edge */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 118px;
+      height: 24px;
+      transform: translateX(-50%) rotate(-2.2deg);
+      z-index: 6;
+      pointer-events: none;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(251, 207, 232, 0.86),
+        rgba(251, 207, 232, 0.86) 8px,
+        rgba(255, 255, 255, 0.86) 8px,
+        rgba(255, 255, 255, 0.86) 15px,
+        rgba(186, 230, 253, 0.82) 15px,
+        rgba(186, 230, 253, 0.82) 22px
+      );
+      box-shadow: 0 3px 10px rgba(244, 114, 182, 0.16);
+      border-left: 2px dotted rgba(255, 255, 255, 0.85);
+      border-right: 2px dotted rgba(255, 255, 255, 0.85);
+      opacity: 0.94;
+    }
+    html[data-theme="dark"] .washi-tape {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 114, 182, 0.56),
+        rgba(244, 114, 182, 0.56) 8px,
+        rgba(196, 181, 253, 0.45) 8px,
+        rgba(196, 181, 253, 0.45) 15px,
+        rgba(125, 211, 252, 0.42) 15px,
+        rgba(125, 211, 252, 0.42) 22px
+      );
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Tiny floating sticker charm on top-right corner */
+    .corner-charm {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      z-index: 6;
+      pointer-events: none;
+      width: 28px;
+      height: 28px;
+      color: #fbbf24;
+      filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.32));
+      animation: charmWiggle 3.8s ease-in-out infinite;
+    }
+    @keyframes charmWiggle {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.12); }
+    }
+
     body.spin-focus #cue {
       position: relative;
       z-index: 50;
     }
     body.spin-focus #cue .card {
-      transform: scale(1.026);
-      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.42), 0 32px 80px rgba(14, 165, 233, 0.28), 0 18px 46px rgba(15, 23, 42, 0.32);
+      transform: scale(1.024);
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.45), 0 32px 76px rgba(244, 114, 182, 0.28), 0 18px 46px rgba(124, 58, 237, 0.18);
     }
     #cue .card {
       position: relative;
-      padding: 22px 24px 22px;
+      padding: 28px 24px 22px;
       overflow: hidden;
       transform-style: preserve-3d;
       transition: transform 0.25s var(--smooth), box-shadow 0.3s;
     }
+    /* Soft dreamy notebook corner glow */
     #cue .card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 65%);
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 114, 182, 0.16), transparent 65%);
       opacity: 0;
       transition: opacity 0.3s;
       pointer-events: none;
@@ -485,21 +707,22 @@
     }
     #cue .card:hover::before { opacity: 1; }
 
-    /* Animated spinning border beam & sheen sweep during shuffle */
+    /* Rainbow pastel conic spinning border beam */
     #cue .card::after {
       content: '';
       position: absolute;
       inset: -2px;
       border-radius: inherit;
-      padding: 2.5px;
+      padding: 3px;
       background: conic-gradient(
         from var(--beam-angle, 0deg),
         transparent 0deg,
-        #38bdf8 65deg,
-        #6366f1 130deg,
-        #f472b6 195deg,
-        #38bdf8 255deg,
-        transparent 315deg
+        #fb7185 55deg,
+        #f472b6 115deg,
+        #c084fc 180deg,
+        #7dd3fc 245deg,
+        #fde047 295deg,
+        transparent 335deg
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -510,7 +733,7 @@
       transition: opacity 0.25s ease;
     }
     #cue.spinning .card {
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 18px 46px rgba(37, 99, 235, 0.26);
+      box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.36), 0 18px 46px rgba(236, 72, 153, 0.24);
       transform: scale(0.992);
     }
     #cue.spinning .card::after {
@@ -522,12 +745,12 @@
     }
     #cue.landed .card::before {
       opacity: 1;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 48%, rgba(56, 189, 248, 0.22) 55%, transparent 80%);
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.65) 48%, rgba(249, 168, 212, 0.28) 56%, transparent 80%);
       background-size: 220% 100%;
       animation: sheenSweep 0.68s var(--smooth) forwards;
     }
     html[data-theme="dark"] #cue.landed .card::before {
-      background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.28) 50%, transparent 80%);
+      background: linear-gradient(110deg, transparent 20%, rgba(249, 168, 212, 0.26) 50%, transparent 80%);
       background-size: 220% 100%;
     }
 
@@ -536,12 +759,10 @@
       initial-value: 0deg;
       inherits: false;
     }
-    @keyframes beamSpin {
-      to { --beam-angle: 360deg; }
-    }
+    @keyframes beamSpin { to { --beam-angle: 360deg; } }
     @keyframes cardLand {
-      0% { transform: scale(0.985); }
-      45% { transform: scale(1.022); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5), 0 24px 56px rgba(37, 99, 235, 0.28); }
+      0% { transform: scale(0.98); }
+      46% { transform: scale(1.024); box-shadow: 0 0 0 2.5px rgba(244, 114, 182, 0.52), 0 24px 56px rgba(236, 72, 153, 0.26); }
       100% { transform: scale(1); }
     }
     @keyframes sheenSweep {
@@ -566,46 +787,57 @@
       flex-wrap: wrap;
     }
     .badge-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      color: var(--text-2);
-    }
-    .badge-unit {
-      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 5px 13px;
       border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(251, 207, 232, 0.65), rgba(221, 214, 254, 0.65));
+      border: 1.5px solid rgba(244, 114, 182, 0.34);
+      color: var(--primary-deep);
+    }
+    html[data-theme="dark"] .badge-num {
+      background: rgba(244, 114, 182, 0.20);
+      color: #fbcfe8;
+    }
+    .badge-sub {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-3);
+      letter-spacing: 0.01em;
     }
 
     .q-tools {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .tool-btn {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text-2);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.2s var(--spring), background 0.2s, color 0.2s, border-color 0.2s;
+      box-shadow: 0 3px 0 var(--btn-lip-soft);
+      transition: transform 0.22s var(--spring), background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .tool-btn:hover { border-color: var(--border-strong); color: var(--primary-2); transform: scale(1.06); }
-    .tool-btn:active { transform: scale(0.92); }
-    .tool-btn svg { width: 17px; height: 17px; }
-    .tool-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary-1);
-      color: var(--primary-2);
+    .tool-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--primary-deep);
+      transform: translateY(-2px) scale(1.06);
     }
+    .tool-btn:active {
+      transform: translateY(2px) scale(0.92);
+      box-shadow: 0 1px 0 var(--btn-lip-soft);
+    }
+    .tool-btn svg { width: 18px; height: 18px; }
     .tool-btn.speaking {
       background: var(--primary-grad);
       color: #fff;
@@ -613,50 +845,50 @@
       animation: speakPulse 1s ease-in-out infinite;
     }
     .tool-btn.starred {
-      color: #f59e0b;
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.35);
+      color: #f43f5e;
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(244, 63, 94, 0.42);
+      animation: heartPop 0.45s var(--spring);
     }
     @keyframes speakPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.5); }
+      50% { box-shadow: 0 0 0 9px rgba(244, 114, 182, 0); }
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28) rotate(-8deg); }
+      70% { transform: scale(0.94) rotate(5deg); }
+      100% { transform: scale(1); }
     }
 
     .q-stage {
       position: relative;
       z-index: 2;
       overflow: hidden;
+      padding: 6px 4px 2px;
     }
     #qen {
       margin: 0;
       font-size: var(--q-size);
-      line-height: 1.34;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      line-height: 1.38;
+      font-weight: 900;
+      letter-spacing: -0.015em;
       color: var(--text);
       transition: opacity 0.2s, filter 0.16s;
       will-change: transform, opacity, filter;
     }
-    #qen.slot-tick {
-      animation: slotRoll var(--slot-dur, 90ms) cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #qen.slot-land {
-      animation: slotLand 0.46s var(--spring);
-    }
-    #qen.order-slide {
-      animation: orderSlide 0.34s var(--smooth);
-    }
-    .badge-num.slot-pop,
-    .badge-unit.slot-pop {
-      animation: badgePop 0.22s var(--spring);
-    }
+    #qen.slot-tick { animation: slotRoll var(--slot-dur, 90ms) cubic-bezier(0.22, 1, 0.36, 1); }
+    #qen.slot-land { animation: slotLand 0.48s var(--spring); }
+    #qen.order-slide { animation: orderSlide 0.34s var(--smooth); }
+    .badge-num.slot-pop { animation: badgePop 0.24s var(--spring); }
+
     @keyframes slotRoll {
       0% { transform: translateY(22px) scale(0.97); opacity: 0.25; filter: blur(var(--slot-blur, 2px)); }
       100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
     }
     @keyframes slotLand {
       0% { transform: translateY(16px) scale(0.96); opacity: 0.4; }
-      60% { transform: translateY(-3px) scale(1.015); opacity: 1; }
+      60% { transform: translateY(-4px) scale(1.018); opacity: 1; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
     @keyframes orderSlide {
@@ -664,53 +896,31 @@
       100% { transform: translateX(0); opacity: 1; }
     }
     @keyframes badgePop {
-      0% { transform: scale(0.86); }
-      60% { transform: scale(1.08); }
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.12); }
       100% { transform: scale(1); }
-    }
-    .qvi-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-top: 0;
-      transition: grid-template-rows 0.34s var(--smooth), opacity 0.28s var(--smooth), margin-top 0.34s var(--smooth);
-    }
-    .qvi-wrap.show {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 12px;
-    }
-    .qvi-inner { overflow: hidden; }
-    #qvi {
-      margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.5;
-      color: var(--text-3);
-      font-weight: 500;
-      padding-left: 12px;
-      border-left: 2.5px solid var(--primary-1);
     }
 
     .swipe-hint {
       display: none;
       margin-top: 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--text-3);
-      opacity: 0.75;
+      opacity: 0.8;
       text-align: right;
       user-select: none;
     }
 
     /* ==========================================================================
-       6B. INTERACTIVE SAMPLE PARAGRAPH PANEL INSIDE QUESTION CARD
+       6B. COZY MEMO-PAD SAMPLE PARAGRAPH PANEL
        ========================================================================== */
     .sample-area {
       position: relative;
       z-index: 2;
       margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      padding-top: 15px;
+      border-top: 2px dashed var(--border-dashed);
     }
     .sample-toggle {
       width: 100%;
@@ -718,21 +928,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 11px 16px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--primary-2);
+      border: 2px solid var(--border);
+      background: linear-gradient(90deg, var(--bg-subtle), var(--bg-lilac-soft));
+      color: var(--primary-deep);
       font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       overflow: hidden;
+      box-shadow: 0 3px 0 var(--btn-lip-soft);
       transition: background 0.2s, border-color 0.2s, transform 0.2s var(--spring), box-shadow 0.25s;
     }
     .sample-toggle:hover {
-      background: var(--primary-soft);
       border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .sample-toggle:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--btn-lip-soft);
     }
     .sample-toggle-left {
       display: flex;
@@ -741,9 +956,7 @@
       min-width: 0;
       flex: 1;
     }
-    .sample-toggle-left svg {
-      flex-shrink: 0;
-    }
+    .sample-toggle-left svg { flex-shrink: 0; }
     #sampleToggleLabel {
       display: block;
       min-width: 0;
@@ -754,36 +967,24 @@
       will-change: transform, opacity, filter;
     }
     #cue.spinning #btnToggleSample {
-      border-color: rgba(56, 189, 248, 0.62);
-      background: linear-gradient(110deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.18), rgba(14, 165, 233, 0.14));
+      border-color: rgba(244, 114, 182, 0.65);
+      background: linear-gradient(110deg, rgba(251, 207, 232, 0.5), rgba(221, 214, 254, 0.56), rgba(186, 230, 253, 0.5));
       background-size: 200% 100%;
       animation: sampleBtnGlow 0.9s linear infinite;
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 8px 22px rgba(37, 99, 235, 0.16);
     }
-    #cue.landed #btnToggleSample {
-      animation: sampleBtnLand 0.48s var(--spring);
-    }
+    #cue.landed #btnToggleSample { animation: sampleBtnLand 0.48s var(--spring); }
     @keyframes sampleBtnGlow {
       0% { background-position: 0% 50%; }
       100% { background-position: 200% 50%; }
     }
     @keyframes sampleBtnLand {
       0% { transform: scale(0.98); }
-      55% { transform: scale(1.018); border-color: rgba(56, 189, 248, 0.72); }
+      55% { transform: scale(1.02); border-color: rgba(244, 114, 182, 0.72); }
       100% { transform: scale(1); }
     }
-    .sample-toggle:hover {
-      background: var(--primary-soft);
-      border-color: var(--border-strong);
-    }
-    .sample-toggle-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
     .sample-chev {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       transition: transform 0.34s var(--spring);
     }
     .sample-area.open .sample-chev { transform: rotate(180deg); }
@@ -798,35 +999,29 @@
     .sample-area.open .sample-collapse {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 12px;
+      margin-top: 13px;
     }
     .sample-collapse-inner { overflow: hidden; }
 
     .sample-sheet {
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(59, 130, 246, 0.24);
-      background: rgba(219, 234, 254, 0.42);
+      border-radius: 22px;
+      border: 2px dashed rgba(244, 114, 182, 0.38);
+      background: linear-gradient(180deg, rgba(255, 240, 246, 0.8), rgba(245, 243, 255, 0.8));
       overflow: hidden;
       transition: border-color 0.25s, box-shadow 0.28s;
     }
     html[data-theme="dark"] .sample-sheet {
-      background: rgba(30, 58, 110, 0.32);
-      border-color: rgba(96, 165, 250, 0.26);
+      background: rgba(52, 36, 80, 0.56);
+      border-color: rgba(249, 168, 212, 0.32);
     }
     #cue.spinning .sample-sheet {
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.2), inset 0 0 0 1px rgba(99, 102, 241, 0.18);
+      border-color: rgba(244, 114, 182, 0.7);
+      box-shadow: 0 0 24px rgba(244, 114, 182, 0.2);
     }
-    #cue.landed .sample-sheet {
-      animation: sampleSheetLand 0.52s var(--spring);
-    }
+    #cue.landed .sample-sheet { animation: sampleSheetLand 0.52s var(--spring); }
     @keyframes sampleSheetLand {
-      0% { border-color: rgba(56, 189, 248, 0.78); box-shadow: 0 0 26px rgba(56, 189, 248, 0.3); }
-      100% { border-color: rgba(59, 130, 246, 0.24); box-shadow: none; }
-    }
-    html[data-theme="dark"] .sample-sheet {
-      background: rgba(30, 58, 110, 0.32);
-      border-color: rgba(96, 165, 250, 0.26);
+      0% { border-color: rgba(244, 114, 182, 0.82); box-shadow: 0 0 26px rgba(244, 114, 182, 0.28); }
+      100% { border-color: rgba(244, 114, 182, 0.38); box-shadow: none; }
     }
 
     .sample-sheet-head {
@@ -835,16 +1030,22 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 10px 14px;
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.14), rgba(59, 130, 246, 0.14));
-      border-bottom: 1px solid rgba(59, 130, 246, 0.18);
+      padding: 11px 15px;
+      background: linear-gradient(90deg, rgba(251, 207, 232, 0.42), rgba(221, 214, 254, 0.42));
+      border-bottom: 1.5px dashed rgba(244, 114, 182, 0.25);
+    }
+    html[data-theme="dark"] .sample-sheet-head {
+      background: linear-gradient(90deg, rgba(244, 114, 182, 0.16), rgba(167, 139, 250, 0.16));
     }
     .sample-sheet-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      color: var(--primary-2);
+      color: var(--primary-deep);
     }
     .sample-actions {
       display: flex;
@@ -856,63 +1057,44 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      height: 30px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--bg-card-solid);
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 2px 0 var(--btn-lip-soft);
       transition: transform 0.2s var(--spring), background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .sm-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--primary-2);
-    }
-    .sm-btn:active { transform: scale(0.95); }
+    .sm-btn:hover { border-color: var(--border-strong); color: var(--primary-deep); transform: translateY(-1px); }
+    .sm-btn:active { transform: translateY(1.5px) scale(0.95); }
     .sm-btn.active {
       background: var(--primary-grad);
       color: #fff;
       border-color: transparent;
+      box-shadow: 0 3px 0 rgba(190, 24, 93, 0.34);
     }
     .sm-btn svg { width: 13px; height: 13px; }
 
     .sample-body {
-      padding: 15px 16px 16px;
+      padding: 16px 17px 17px;
     }
     .sample-en {
       margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.72;
+      font-size: 1rem;
+      line-height: 1.78;
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       will-change: transform, opacity, filter;
     }
-    .sample-vi,
-    .phrases-wrap {
-      will-change: transform, opacity, filter;
-    }
-    #sampleToggleLabel.slot-tick {
-      animation: sampleRoll var(--slot-dur, 90ms) cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #sampleEn.slot-tick,
-    #sampleVi.slot-tick,
-    #samplePhrases.slot-tick {
-      animation: sampleRoll var(--slot-dur, 90ms) cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #sampleEn.slot-land,
-    #sampleVi.slot-land,
-    #samplePhrases.slot-land {
-      animation: sampleLand 0.48s var(--spring);
-    }
-    #sampleEn.order-slide,
-    #sampleVi.order-slide,
-    #samplePhrases.order-slide {
-      animation: sampleOrderSlide 0.34s var(--smooth);
-    }
+    #sampleToggleLabel.slot-tick,
+    #sampleEn.slot-tick { animation: sampleRoll var(--slot-dur, 90ms) cubic-bezier(0.22, 1, 0.36, 1); }
+    #sampleEn.slot-land { animation: sampleLand 0.48s var(--spring); }
+    #sampleEn.order-slide { animation: sampleOrderSlide 0.34s var(--smooth); }
     @keyframes sampleRoll {
       0% { transform: translateY(14px); opacity: 0.26; filter: blur(var(--slot-blur, 2px)); }
       100% { transform: translateY(0); opacity: 1; filter: blur(0); }
@@ -926,77 +1108,35 @@
       0% { transform: translateX(14px); opacity: 0; }
       100% { transform: translateX(0); opacity: 1; }
     }
-    .sample-vi-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.34s var(--smooth), opacity 0.28s var(--smooth), margin-top 0.34s var(--smooth);
-      margin-top: 0;
-    }
-    .sample-vi-wrap.show {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 12px;
-    }
-    .sample-vi-inner { overflow: hidden; }
-    .sample-vi {
-      margin: 0;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      border-left: 3px solid var(--primary-1);
-      font-size: 0.88rem;
-      line-height: 1.62;
-      color: var(--text-2);
-    }
-
-    .phrases-wrap {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 13px;
-      padding-top: 11px;
-      border-top: 1px dashed rgba(59, 130, 246, 0.22);
-    }
-    .phrases-lbl {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-3);
-      margin-right: 2px;
-    }
-    .phrase-pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-card-solid);
-      border: 1px solid var(--border);
-      color: var(--primary-2);
-    }
 
     /* ==========================================================================
-       7. TIMER STAGE (#stage) — CLEAN PREP + SPEAK TIMER
+       7. TIMER STAGE (#stage) — COZY CANDY PROGRESS BAR & BUBBLY CLOCK
        ========================================================================== */
     #stage {
-      padding: 20px 22px 20px;
+      padding: 20px 22px 22px;
+      position: relative;
+      overflow: hidden;
       transition: box-shadow 0.35s, border-color 0.35s;
     }
     #stage[data-phase="prep"] {
-      border-color: rgba(245, 158, 11, 0.45);
-      box-shadow: 0 12px 34px rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 14px 36px rgba(251, 191, 36, 0.20);
     }
     #stage[data-phase="speak"] {
-      border-color: rgba(14, 165, 233, 0.45);
-      box-shadow: 0 14px 38px rgba(14, 165, 233, 0.18);
+      border-color: rgba(244, 114, 182, 0.62);
+      box-shadow: 0 16px 40px rgba(244, 114, 182, 0.22);
+    }
+    #stage[data-phase="done"] {
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 14px 36px rgba(52, 211, 153, 0.22);
     }
     #stage.urgent {
-      border-color: rgba(239, 68, 68, 0.55);
+      border-color: rgba(251, 113, 133, 0.78);
       animation: urgentPulse 0.9s ease-in-out infinite;
     }
     @keyframes urgentPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.28); }
-      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.34); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 113, 133, 0); }
     }
 
     .stage-head {
@@ -1004,27 +1144,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      min-height: 30px;
+      min-height: 32px;
     }
     .phase-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-2);
     }
     .sonar-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--text-3);
+      background: #c4b5fd;
       position: relative;
     }
-    #stage[data-phase="prep"] .sonar-dot { background: var(--warn); }
-    #stage[data-phase="speak"] .sonar-dot { background: var(--primary-1); }
-    #stage[data-phase="done"] .sonar-dot { background: var(--success); }
-    #stage.urgent .sonar-dot { background: var(--danger); }
+    #stage[data-phase="prep"] .sonar-dot { background: #f59e0b; }
+    #stage[data-phase="speak"] .sonar-dot { background: #f472b6; }
+    #stage[data-phase="done"] .sonar-dot { background: #10b981; }
+    #stage.urgent .sonar-dot { background: #fb7185; }
     #stage[data-phase="prep"] .sonar-dot::after,
     #stage[data-phase="speak"] .sonar-dot::after {
       content: '';
@@ -1035,8 +1178,8 @@
       opacity: 0.6;
       animation: sonar 1.4s ease-out infinite;
     }
-    #stage[data-phase="prep"] .sonar-dot::after { color: var(--warn); }
-    #stage[data-phase="speak"] .sonar-dot::after { color: var(--primary-1); }
+    #stage[data-phase="prep"] .sonar-dot::after { color: #f59e0b; }
+    #stage[data-phase="speak"] .sonar-dot::after { color: #f472b6; }
     @keyframes sonar {
       0% { transform: scale(0.7); opacity: 0.85; }
       100% { transform: scale(2.1); opacity: 0; }
@@ -1046,16 +1189,20 @@
       display: none;
       align-items: center;
       gap: 6px;
-      height: 30px;
-      padding: 0 12px;
+      height: 32px;
+      padding: 0 13px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--warn);
+      border: 2px solid rgba(251, 191, 36, 0.48);
+      background: rgba(254, 243, 199, 0.72);
+      color: #b45309;
       font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       cursor: pointer;
+    }
+    html[data-theme="dark"] #btnSkip {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
     }
     #stage[data-phase="prep"] #btnSkip { display: inline-flex; }
 
@@ -1063,144 +1210,228 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      margin: 10px 0 14px;
+      gap: 20px;
+      margin: 10px 0 16px;
     }
     #clock {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(2.6rem, 7vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: clamp(2.8rem, 7.6vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
       line-height: 1;
       color: var(--text);
       font-variant-numeric: tabular-nums;
-      transition: color 0.25s;
+      transition: color 0.25s, transform 0.25s var(--spring);
     }
-    #stage[data-phase="prep"] #clock { color: var(--warn); }
-    #stage[data-phase="speak"] #clock { color: var(--primary-2); }
-    #stage.urgent #clock { color: var(--danger); }
+    #stage[data-phase="prep"] #clock { color: #f59e0b; }
+    #stage[data-phase="speak"] #clock { color: var(--primary-deep); }
+    #stage[data-phase="done"] #clock { color: #10b981; }
+    #stage.urgent #clock { color: #f43f5e; animation: clockBounce 0.9s ease-in-out infinite; }
+    @keyframes clockBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
 
     .viz-bars {
       display: flex;
       align-items: center;
-      gap: 4px;
-      height: 34px;
-      opacity: 0.22;
+      gap: 5px;
+      height: 36px;
+      opacity: 0.28;
       transition: opacity 0.3s;
     }
     #stage[data-phase="speak"] .viz-bars { opacity: 1; }
     .viz-bars span {
-      width: 4px;
-      height: 10px;
-      border-radius: 4px;
-      background: var(--primary-grad);
+      width: 6px;
+      height: 11px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f472b6, #a78bfa);
     }
+    .viz-bars span:nth-child(2) { background: linear-gradient(180deg, #fb7185, #f472b6); animation-delay: 0.14s; }
+    .viz-bars span:nth-child(3) { background: linear-gradient(180deg, #7dd3fc, #a78bfa); animation-delay: 0.28s; }
+    .viz-bars span:nth-child(4) { background: linear-gradient(180deg, #fde047, #fb7185); animation-delay: 0.10s; }
+    .viz-bars span:nth-child(5) { background: linear-gradient(180deg, #c084fc, #7dd3fc); animation-delay: 0.24s; }
     #stage[data-phase="speak"] .viz-bars span {
-      animation: eq 0.9s ease-in-out infinite alternate;
+      animation: eq 0.85s ease-in-out infinite alternate;
     }
-    .viz-bars span:nth-child(2) { animation-delay: 0.15s; }
-    .viz-bars span:nth-child(3) { animation-delay: 0.3s; }
-    .viz-bars span:nth-child(4) { animation-delay: 0.1s; }
-    .viz-bars span:nth-child(5) { animation-delay: 0.25s; }
     @keyframes eq {
-      0% { height: 7px; }
+      0% { height: 8px; }
       100% { height: 32px; }
     }
 
+    /* Striped Candy Progress Bar with Bouncing Star Thumb */
     #bar {
       width: 100%;
-      margin-bottom: 2px;
+      padding: 4px 0 2px;
+      position: relative;
     }
     .bar-seg {
-      height: 8px;
+      height: 13px;
       border-radius: var(--radius-pill);
       background: var(--bg-subtle);
-      overflow: hidden;
+      border: 1.5px solid var(--border);
+      overflow: visible;
       position: relative;
     }
     .bar-fill {
       height: 100%;
       width: 0%;
       border-radius: inherit;
-      background: var(--primary-grad);
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.28) 0px,
+          rgba(255, 255, 255, 0.28) 8px,
+          transparent 8px,
+          transparent 16px
+        ),
+        var(--candy-grad);
+      background-size: 24px 24px, 100% 100%;
+      animation: candyMove 1.1s linear infinite;
       transition: width 0.18s linear;
+      position: relative;
+    }
+    @keyframes candyMove {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 24px 0, 0 0; }
     }
     #stage[data-phase="prep"] .bar-fill {
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.28) 0 8px, transparent 8px 16px),
+        linear-gradient(90deg, #fde047, #fbbf24, #fb923c);
     }
     #stage.urgent .bar-fill {
-      background: linear-gradient(90deg, #ef4444, #f97316);
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.3) 0 8px, transparent 8px 16px),
+        linear-gradient(90deg, #fb7185, #f43f5e);
     }
+    #stage[data-phase="done"] .bar-fill {
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.25) 0 8px, transparent 8px 16px),
+        linear-gradient(90deg, #34d399, #6ee7b7, #7dd3fc);
+    }
+    .bar-star {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #f472b6;
+      color: #f472b6;
+      display: grid;
+      place-items: center;
+      transform: translateY(-50%) scale(0);
+      opacity: 0;
+      box-shadow: 0 3px 10px rgba(244, 114, 182, 0.35);
+      transition: transform 0.25s var(--spring), opacity 0.25s;
+      pointer-events: none;
+    }
+    #stage[data-phase="prep"] .bar-star,
+    #stage[data-phase="speak"] .bar-star,
+    #stage[data-phase="done"] .bar-star {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+    #stage[data-phase="prep"] .bar-star { border-color: #f59e0b; color: #f59e0b; }
+    #stage[data-phase="done"] .bar-star { border-color: #10b981; color: #10b981; }
 
     /* ==========================================================================
-       8. ACTION DOCK
+       8. PUFFY 3D CANDY ACTION DOCK
        ========================================================================== */
     .action-dock {
       display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 12px;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 13px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      height: 54px;
-      padding: 0 20px;
-      border-radius: var(--radius-md);
+      height: 58px;
+      padding: 0 22px;
+      border-radius: 24px;
       font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 800;
+      font-size: 1rem;
+      font-weight: 900;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.2s var(--spring), box-shadow 0.25s, background 0.2s, border-color 0.2s;
+      border: 2px solid transparent;
+      transition: transform 0.18s var(--spring), box-shadow 0.2s, background 0.2s, border-color 0.2s;
     }
-    .btn:active { transform: scale(0.96); }
-    .btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
     .btn-secondary {
-      background: var(--bg-card);
-      backdrop-filter: blur(12px);
+      background: var(--bg-card-solid);
       border-color: var(--border);
       color: var(--text);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 5px 0 rgba(244, 114, 182, 0.22), 0 12px 24px rgba(244, 114, 182, 0.12);
     }
-    .btn-secondary:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    html[data-theme="dark"] .btn-secondary {
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.40), 0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(244, 114, 182, 0.24), 0 14px 28px rgba(244, 114, 182, 0.16);
+    }
+    .btn-secondary:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 1.5px 0 rgba(244, 114, 182, 0.22);
+    }
     .btn-secondary.is-spinning {
       border-color: var(--primary-1);
-      color: var(--primary-2);
-      background: var(--primary-soft);
+      color: var(--primary-deep);
+      background: var(--bg-subtle);
     }
     #diceIcon.rolling {
       animation: diceTumble 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
     }
     @keyframes diceTumble {
       0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.18); }
+      50% { transform: rotate(180deg) scale(1.2); }
       100% { transform: rotate(360deg) scale(1); }
     }
+
     .btn-primary {
       background: var(--primary-grad);
       color: #fff;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.28);
+      text-shadow: 0 1px 2px rgba(131, 24, 67, 0.26);
+      box-shadow: 0 5px 0 var(--btn-lip-primary), 0 14px 28px rgba(236, 72, 153, 0.28);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.36); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--btn-lip-primary), 0 18px 34px rgba(236, 72, 153, 0.34);
+    }
+    .btn-primary:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 1.5px 0 var(--btn-lip-primary);
+    }
     .btn-primary.running {
-      background: linear-gradient(135deg, #ef4444, #f97316);
-      box-shadow: 0 10px 26px rgba(239, 68, 68, 0.28);
+      background: linear-gradient(135deg, #fb7185, #f97316);
+      box-shadow: 0 5px 0 #be123c, 0 14px 28px rgba(244, 63, 94, 0.28);
     }
+    .btn-primary.running:hover {
+      box-shadow: 0 7px 0 #be123c, 0 18px 34px rgba(244, 63, 94, 0.34);
+    }
+
     .kbd-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(128, 128, 128, 0.16);
-      opacity: 0.78;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(244, 114, 182, 0.14);
+      color: var(--primary-deep);
     }
-    .btn-primary .kbd-hint { background: rgba(255, 255, 255, 0.22); opacity: 0.95; }
+    .btn-primary .kbd-hint {
+      background: rgba(255, 255, 255, 0.26);
+      color: #fff;
+      text-shadow: none;
+    }
 
     /* ==========================================================================
-       9. ACCORDION CARDS (LIVE SPEECH-TO-TEXT & UNIT PROGRESS)
+       9. COZY ACCORDION CARDS (LIVE MIC & PROGRESS)
        ========================================================================== */
     .acc-card { overflow: hidden; }
     .acc-head {
@@ -1209,25 +1440,41 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 15px 20px;
+      padding: 16px 20px;
       border: none;
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
     }
     .acc-head-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-align: left;
+    }
+    .acc-icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(251, 207, 232, 0.65), rgba(221, 214, 254, 0.65));
+      color: var(--primary-deep);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .acc-icon-pill {
+      background: rgba(244, 114, 182, 0.20);
+      color: #fbcfe8;
     }
     .acc-chev {
       width: 18px;
       height: 18px;
       color: var(--text-3);
       transition: transform 0.32s var(--spring);
+      flex-shrink: 0;
     }
     .acc-card.open .acc-chev { transform: rotate(180deg); }
     .acc-body {
@@ -1255,30 +1502,32 @@
       margin-bottom: 10px;
     }
     .mic-status {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-3);
-      font-weight: 600;
+      font-weight: 700;
     }
     .transcript-box {
-      min-height: 76px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
+      min-height: 82px;
+      padding: 13px 15px;
+      border-radius: 18px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      line-height: 1.6;
+      border: 2px dashed var(--border-dashed);
+      font-size: 0.94rem;
+      line-height: 1.66;
       color: var(--text-2);
+      font-weight: 600;
     }
     .transcript-box .interim { color: var(--text-3); font-style: italic; }
 
     /* Progress rows */
     .prog-summary {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary-2);
-      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--primary-deep);
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
       background: var(--primary-soft);
+      white-space: nowrap;
     }
     .prog-list {
       display: flex;
@@ -1287,11 +1536,11 @@
     }
     .prog-row {
       display: grid;
-      grid-template-columns: 165px 1fr 44px;
+      grid-template-columns: 165px 1fr 48px;
       align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      gap: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
     .prog-name {
       white-space: nowrap;
@@ -1300,21 +1549,30 @@
       color: var(--text-2);
     }
     .prog-track {
-      height: 8px;
+      height: 12px;
       border-radius: var(--radius-pill);
       background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
       overflow: hidden;
     }
     .prog-fill {
       height: 100%;
       border-radius: inherit;
-      transition: width 0.5s var(--smooth);
+      background: var(--candy-grad);
+      transition: width 0.55s var(--spring);
     }
     .prog-val {
       text-align: right;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+    .prog-cheer {
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--text-3);
+      margin: 2px 0 0;
     }
 
     /* ==========================================================================
@@ -1324,8 +1582,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(4px);
+      background: rgba(61, 44, 74, 0.36);
+      backdrop-filter: blur(5px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s;
@@ -1340,7 +1598,7 @@
       width: min(440px, 94vw);
       z-index: 70;
       background: var(--bg-card-solid);
-      border-left: 1px solid var(--border);
+      border-left: 2px solid var(--border);
       box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
@@ -1351,8 +1609,8 @@
 
     .drawer-handle {
       display: none;
-      width: 40px;
-      height: 4px;
+      width: 44px;
+      height: 5px;
       border-radius: 99px;
       background: var(--border-strong);
       margin: 10px auto 2px;
@@ -1364,12 +1622,13 @@
       align-items: center;
       justify-content: space-between;
       padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px dashed var(--border-dashed);
     }
     .drawer-head h3 {
       margin: 0;
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary-deep);
     }
     .drawer-body {
       flex: 1;
@@ -1382,84 +1641,93 @@
 
     .search-input {
       width: 100%;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
       background: var(--bg-subtle);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .search-input:focus { border-color: var(--primary-1); }
+    .search-input:focus {
+      border-color: var(--primary-1);
+      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.14);
+    }
 
     .topic-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
     .topic-item {
       display: flex;
       align-items: flex-start;
       gap: 11px;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      padding: 13px 14px;
+      border-radius: 20px;
+      border: 2px solid var(--border);
       background: var(--bg-subtle);
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s var(--spring);
+      transition: border-color 0.2s, transform 0.2s var(--spring), background 0.2s;
     }
-    .topic-item:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .topic-item:hover { border-color: var(--border-strong); transform: translateY(-2px); }
     .topic-item.current {
       border-color: var(--primary-1);
-      background: var(--primary-soft);
+      background: linear-gradient(135deg, rgba(251, 207, 232, 0.42), rgba(221, 214, 254, 0.42));
+    }
+    html[data-theme="dark"] .topic-item.current {
+      background: rgba(244, 114, 182, 0.20);
     }
     .topic-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
       flex-shrink: 0;
     }
     .topic-main { flex: 1; min-width: 0; }
-    .topic-en { font-size: 0.88rem; font-weight: 700; line-height: 1.38; color: var(--text); }
-    .topic-vi { font-size: 0.77rem; color: var(--text-3); margin-top: 3px; }
+    .topic-en { font-size: 0.9rem; font-weight: 800; line-height: 1.38; color: var(--text); }
     .topic-meta {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
       flex-shrink: 0;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
+      font-weight: 800;
       color: var(--text-3);
     }
     .topic-preview-btn {
-      margin-top: 7px;
+      margin-top: 8px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--bg-card-solid);
-      color: var(--primary-2);
+      color: var(--primary-deep);
       font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
     }
     .topic-preview-box {
       display: none;
       margin-top: 8px;
-      padding: 10px 11px;
-      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      border-radius: 14px;
       background: var(--bg-card-solid);
-      border-left: 2.5px solid var(--primary-1);
-      font-size: 0.8rem;
-      line-height: 1.55;
+      border: 1.5px dashed var(--border-dashed);
+      font-size: 0.83rem;
+      line-height: 1.6;
       color: var(--text-2);
+      font-weight: 600;
     }
     .topic-item.expanded .topic-preview-box { display: block; }
 
@@ -1470,8 +1738,8 @@
       gap: 8px;
     }
     .set-label {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 800;
       color: var(--text-2);
     }
     .toggle-row {
@@ -1479,18 +1747,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      border-radius: 18px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 600;
+      border: 1.5px solid var(--border);
+      font-size: 0.87rem;
+      font-weight: 700;
       color: var(--text-2);
+      cursor: pointer;
     }
     .switch {
       position: relative;
-      width: 44px;
-      height: 24px;
+      width: 46px;
+      height: 26px;
       flex-shrink: 0;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -1498,68 +1767,64 @@
       position: absolute;
       inset: 0;
       border-radius: 99px;
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(167, 139, 250, 0.35);
       cursor: pointer;
       transition: background 0.25s;
     }
     .slider::before {
       content: '';
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       left: 3px;
       top: 3px;
       border-radius: 50%;
       background: #fff;
       transition: transform 0.25s var(--spring);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 6px rgba(131, 24, 67, 0.16);
     }
-    .switch input:checked + .slider { background: var(--primary-1); }
+    .switch input:checked + .slider { background: var(--primary-grad); }
     .switch input:checked + .slider::before { transform: translateX(20px); }
 
     .danger-btn {
       width: 100%;
-      height: 42px;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.08);
-      color: var(--danger);
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(251, 113, 133, 0.42);
+      background: rgba(251, 113, 133, 0.12);
+      color: #e11d48;
       font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.2s var(--spring);
     }
-    .danger-btn:hover { background: rgba(239, 68, 68, 0.16); }
+    html[data-theme="dark"] .danger-btn { color: #fda4af; }
+    .danger-btn:hover { background: rgba(251, 113, 133, 0.22); transform: translateY(-1px); }
 
     /* Custom App & Phone Icon Setup in Settings */
     .icon-setup {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px;
-      border-radius: var(--radius-md);
+      padding: 13px;
+      border-radius: 20px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
     }
     .icon-preview {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1.5px solid var(--border-strong);
+      border: 2px solid #fff;
       background: var(--bg-card-solid);
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 0 0 2px var(--border-strong), var(--shadow-sm);
     }
-    .icon-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .icon-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .icon-setup-info {
       flex: 1;
       min-width: 0;
@@ -1568,9 +1833,10 @@
       gap: 7px;
     }
     .icon-setup-hint {
-      font-size: 0.74rem;
-      line-height: 1.4;
+      font-size: 0.75rem;
+      line-height: 1.44;
       color: var(--text-3);
+      font-weight: 600;
       margin: 0;
     }
     .icon-setup-actions {
@@ -1580,25 +1846,26 @@
       gap: 6px;
     }
 
-    /* Toast */
+    /* Cozy Toast */
     #toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
-      transform: translate(-50%, 24px);
+      transform: translate(-50%, 24px) scale(0.92);
       z-index: 100;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: var(--radius-pill);
-      background: rgba(15, 23, 42, 0.92);
-      color: #f8fafc;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      background: rgba(61, 44, 74, 0.94);
+      border: 1.5px solid rgba(249, 168, 212, 0.45);
+      color: #fff5f9;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(61, 44, 74, 0.28);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s, transform 0.3s var(--spring);
+      transition: opacity 0.25s, transform 0.34s var(--spring);
     }
-    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
     @media (hover: none) and (pointer: coarse) {
       .swipe-hint { display: block; }
@@ -1606,45 +1873,47 @@
 
     @media (max-width: 680px) {
       .app {
-        padding: 12px 13px calc(92px + env(safe-area-inset-bottom));
-        gap: 12px;
+        padding: 14px 13px calc(98px + env(safe-area-inset-bottom));
+        gap: 14px;
       }
       .topbar { padding: 2px 0; }
-      .mascot-wrap { width: 42px; height: 42px; }
+      .mascot-wrap { width: 48px; height: 48px; }
+      .mascot-bubble { left: 0; top: 54px; border-radius: 4px 14px 14px 14px; }
       .brand { gap: 10px; }
-      .brand-text h1 { font-size: 1.06rem; }
-      .brand-text p { font-size: 0.72rem; }
+      .brand-text h1 { font-size: 1.12rem; }
+      .brand-text p { font-size: 0.74rem; }
       .icon-btn .btn-lbl { display: none; }
-      .icon-btn { width: 40px; height: 40px; padding: 0; }
+      .icon-btn { width: 42px; height: 42px; padding: 0; }
 
-      .seg-btn { padding: 8px 6px; font-size: 0.78rem; }
-      .chip { height: 36px; padding: 0 13px; font-size: 0.78rem; }
+      .seg-btn { padding: 8px 6px; font-size: 0.8rem; }
+      .chip { height: 36px; padding: 0 14px; font-size: 0.79rem; }
 
-      #cue .card { padding: 16px 15px 16px; border-radius: 20px; }
+      .washi-tape { width: 96px; height: 20px; top: -9px; }
+      .corner-charm { width: 24px; height: 24px; right: 12px; top: -10px; }
+      #cue .card { padding: 22px 16px 17px; border-radius: 24px; }
       body.spin-focus #cue .card { transform: scale(1.012); }
-      #spinPill { font-size: 0.75rem; padding: 7px 13px; max-width: calc(100vw - 24px); }
-      .badge-unit { font-size: 0.72rem; padding: 4px 9px; }
+      #spinPill { font-size: 0.77rem; padding: 8px 14px; max-width: calc(100vw - 24px); }
 
-      .sample-toggle { padding: 11px 13px; font-size: 0.84rem; }
+      .sample-toggle { padding: 11px 14px; font-size: 0.85rem; }
       .sample-sheet-head { padding: 10px 12px; }
       .sample-actions { width: 100%; }
-      .sm-btn { height: 34px; padding: 0 11px; font-size: 0.76rem; }
-      .sample-body { padding: 13px 13px 14px; }
-      .sample-en { font-size: 0.92rem; line-height: 1.66; }
+      .sm-btn { height: 34px; padding: 0 11px; font-size: 0.77rem; }
+      .sample-body { padding: 13px 14px 14px; }
+      .sample-en { font-size: 0.95rem; line-height: 1.7; }
 
-      #stage { padding: 16px 16px 16px; border-radius: 20px; }
+      #stage { padding: 16px 16px 18px; border-radius: 24px; }
       .stage-head { flex-wrap: wrap; }
-      .clock-row { margin: 8px 0 12px; gap: 14px; }
-      #clock { font-size: clamp(2.35rem, 11vw, 3.1rem); }
+      .clock-row { margin: 8px 0 13px; gap: 14px; }
+      #clock { font-size: clamp(2.5rem, 11vw, 3.2rem); }
 
-      .acc-head { padding: 14px 15px; font-size: 0.86rem; }
+      .acc-head { padding: 14px 15px; font-size: 0.87rem; }
       .acc-content { padding: 0 15px 16px; }
       .prog-row {
         grid-template-columns: 1fr auto;
         grid-template-areas:
           "name val"
           "track track";
-        gap: 5px 10px;
+        gap: 6px 10px;
       }
       .prog-name { grid-area: name; white-space: normal; }
       .prog-val { grid-area: val; }
@@ -1659,14 +1928,15 @@
         z-index: 40;
         grid-template-columns: 1fr 1.15fr;
         gap: 10px;
-        padding: 10px 13px calc(10px + env(safe-area-inset-bottom));
+        padding: 11px 13px calc(12px + env(safe-area-inset-bottom));
         background: var(--bg-card);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border-top: 1px solid var(--border);
-        box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08);
+        border-top: 2px solid var(--border);
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -8px 28px rgba(244, 114, 182, 0.14);
       }
-      .btn { height: 50px; padding: 0 14px; font-size: 0.9rem; gap: 7px; }
+      .btn { height: 52px; padding: 0 14px; font-size: 0.92rem; gap: 7px; border-radius: 20px; }
 
       /* Mobile Bottom-Sheet Drawers */
       .drawer {
@@ -1677,8 +1947,8 @@
         width: 100%;
         max-height: 86dvh;
         border-left: none;
-        border-top: 1px solid var(--border);
-        border-radius: 24px 24px 0 0;
+        border-top: 2px solid var(--border);
+        border-radius: 28px 28px 0 0;
         transform: translateY(104%);
       }
       .drawer.open { transform: translateY(0); }
@@ -1688,28 +1958,46 @@
         padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
         -webkit-overflow-scrolling: touch;
       }
-      .topic-preview-btn { min-height: 30px; padding: 4px 11px; }
+      .topic-preview-btn { min-height: 30px; padding: 4px 12px; }
 
       #toast {
-        bottom: calc(80px + env(safe-area-inset-bottom));
+        bottom: calc(84px + env(safe-area-inset-bottom));
         max-width: calc(100vw - 28px);
         text-align: center;
       }
     }
 
     @media (max-width: 380px) {
-      .btn { font-size: 0.84rem; padding: 0 10px; }
-      .seg-btn { font-size: 0.72rem; }
+      .btn { font-size: 0.86rem; padding: 0 10px; }
+      .seg-btn { font-size: 0.74rem; }
       .brand-text p { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Ambient Background -->
+  <!-- Pastel Aurora & Dreamy Cloud Sky -->
   <div class="aurora" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="kawaii-sky" aria-hidden="true">
+    <svg class="bg-cloud c1" viewBox="0 0 120 64" fill="currentColor"><path d="M26 56h68a20 20 0 0 0 2-40 26 26 0 0 0-50-6 18 18 0 0 0-20 46z"/></svg>
+    <svg class="bg-cloud c2" viewBox="0 0 120 64" fill="currentColor"><path d="M26 56h68a20 20 0 0 0 2-40 26 26 0 0 0-50-6 18 18 0 0 0-20 46z"/></svg>
+    <svg class="bg-cloud c3" viewBox="0 0 120 64" fill="currentColor"><path d="M26 56h68a20 20 0 0 0 2-40 26 26 0 0 0-50-6 18 18 0 0 0-20 46z"/></svg>
+    <svg class="bg-twinkle t1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="bg-twinkle t2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="bg-twinkle t3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="bg-twinkle t4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
   </div>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
@@ -1717,32 +2005,36 @@
   <div id="spinBackdrop" aria-hidden="true"></div>
   <div id="spinPill" aria-hidden="true">
     <span class="spin-dot"></span>
-    <span id="spinPillText">Đang quay câu hỏi &amp; đoạn mẫu...</span>
+    <span id="spinPillText">Đang chọn câu dễ thương cho bạn...</span>
   </div>
 
   <main class="app">
     <!-- 1. HEADER -->
     <header class="topbar hide-on-focus">
       <div class="brand">
-        <div id="mascot" class="mascot-wrap" data-state="idle" title="Vấn Đáp Buddy"></div>
+        <div id="mascot" class="mascot-wrap" data-state="idle" title="Chạm vào Mochi để nhận lời cổ vũ~"></div>
+        <div id="mascotBubble" class="mascot-bubble" aria-live="polite">Cố lên nha~</div>
         <div class="brand-text">
-          <h1>Vấn Đáp Voices</h1>
-          <p>Luyện phản xạ nói tiếng Anh theo đoạn mẫu</p>
+          <h1>
+            <span>Vấn Đáp Voices</span>
+            <svg class="brand-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </h1>
+          <p>Luyện nói tiếng Anh thật vui mỗi ngày</p>
         </div>
       </div>
       <div class="header-actions">
         <button id="btnOpenTopics" class="icon-btn" type="button" title="Danh sách 20 chủ đề">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span class="btn-lbl">20 Chủ đề</span>
         </button>
         <button id="btnOpenSettings" class="icon-btn" type="button" title="Cài đặt">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span class="btn-lbl">Cài đặt</span>
         </button>
       </div>
     </header>
 
-    <!-- 2. MODE & UNIT FILTER -->
+    <!-- 2. MODE & FILTER -->
     <section class="controls-bar hide-on-focus" aria-label="Chế độ và bộ lọc chủ đề">
       <div class="seg-control" id="modeSeg" data-seg="mode">
         <div class="seg-pill"></div>
@@ -1753,51 +2045,60 @@
       <div class="unit-chips" id="unitChips"></div>
     </section>
 
-    <!-- 3. QUESTION CARD (#cue) WITH FULL-PARAGRAPH SAMPLE PANEL -->
+    <!-- 3. KAWAII QUESTION CARD (#cue) WITH WASHI-TAPE & SAMPLE PANEL -->
     <section id="cue" aria-label="Thẻ câu hỏi">
+      <div class="washi-tape" aria-hidden="true"></div>
+      <svg class="corner-charm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+
       <div class="glass-card card" id="cueCard">
         <div class="card-top">
           <div class="badges">
-            <span class="badge-num" id="qNum">#01</span>
+            <span class="badge-num" id="qNum">
+              <span id="qNumText">#01</span>
+            </span>
+            <span class="badge-sub">Chủ đề hôm nay</span>
           </div>
           <div class="q-tools">
             <button id="btnSpeak" class="tool-btn" type="button" title="Đọc câu hỏi (en-US)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             </button>
-            <button id="btnFav" class="tool-btn" type="button" title="Đánh dấu câu hỏi yêu thích">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <button id="btnFav" class="tool-btn" type="button" title="Thả tim yêu thích">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
           </div>
         </div>
 
         <div class="q-stage">
           <h2 id="qen">Loading question...</h2>
-          <div class="swipe-hint" aria-hidden="true">↔ Vuốt ngang để đổi câu nhanh</div>
+          <div class="swipe-hint" aria-hidden="true">↔ Vuốt nhẹ để đổi câu nhé</div>
         </div>
 
-        <!-- Collapsible Full-Paragraph Sample Answer Panel -->
+        <!-- Collapsible Cozy Memo-Pad Sample Answer Panel -->
         <div class="sample-area" id="sampleArea">
           <button id="btnToggleSample" class="sample-toggle" type="button" aria-expanded="false">
             <span class="sample-toggle-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span id="sampleToggleLabel">Xem đoạn gợi ý mẫu</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.2L20 9.6l-5.6 2.4L12 17.2l-2.4-5.2L4 9.6l5.6-2.4z"/></svg>
+              <span id="sampleToggleLabel">Mở gợi ý xinh xắn</span>
             </span>
-            <svg class="sample-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="sample-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
 
           <div class="sample-collapse">
             <div class="sample-collapse-inner">
               <div class="sample-sheet">
                 <div class="sample-sheet-head">
-                  <span class="sample-sheet-title">Gợi ý đoạn mẫu</span>
+                  <span class="sample-sheet-title">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Gợi ý đoạn mẫu
+                  </span>
                   <div class="sample-actions">
                     <button id="btnSampleListen" class="sm-btn" type="button" title="Nghe đoạn mẫu bằng giọng en-US">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                      <span id="sampleListenLbl">Nghe đoạn mẫu</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span id="sampleListenLbl">Nghe mẫu</span>
                     </button>
                     <button id="btnSampleSpeed" class="sm-btn" type="button" title="Đổi tốc độ đọc">1.0x</button>
                     <button id="btnSampleCopy" class="sm-btn" type="button" title="Sao chép đoạn mẫu">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                       <span>Sao chép</span>
                     </button>
                   </div>
@@ -1817,11 +2118,11 @@
       <div class="stage-head">
         <div class="phase-badge">
           <span class="sonar-dot" aria-hidden="true"></span>
-          <span id="phaseText">Sẵn sàng</span>
+          <span id="phaseText">Sẵn sàng rùi nè~</span>
         </div>
         <button id="btnSkip" type="button">
-          Bỏ qua chuẩn bị, nói luôn
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          Bỏ qua, nói luôn nhé
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
         </button>
       </div>
 
@@ -1832,19 +2133,25 @@
       </div>
 
       <div id="bar" aria-hidden="true">
-        <div class="bar-seg"><div class="bar-fill" id="barFill"></div></div>
+        <div class="bar-seg">
+          <div class="bar-fill" id="barFill">
+            <span class="bar-star">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 5. ACTION DOCK -->
+    <!-- 5. PUFFY ACTION DOCK -->
     <div class="action-dock">
       <button id="btnDraw" class="btn btn-secondary" type="button">
-        <svg id="diceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+        <svg id="diceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
         <span id="drawLabel">Quay câu mới</span>
         <span class="kbd-hint">Enter</span>
       </button>
       <button id="btnRun" class="btn btn-primary" type="button">
-        <svg id="runIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <svg id="runIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
         <span id="runLabel">Bắt đầu nói</span>
         <span class="kbd-hint">Space</span>
       </button>
@@ -1854,22 +2161,24 @@
     <section class="glass-card acc-card hide-on-focus" id="accMic">
       <button class="acc-head" type="button" data-acc="accMic">
         <span class="acc-head-left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span class="acc-icon-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </span>
           <span>Ghi âm &amp; Chuyển giọng nói thành văn bản (en-US)</span>
         </span>
-        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="acc-body">
         <div class="acc-inner">
           <div class="acc-content">
             <div class="mic-bar">
-              <span class="mic-status" id="micStatus">Nhấn "Bắt đầu ghi" để kiểm tra phát âm tiếng Anh trực tiếp.</span>
+              <span class="mic-status" id="micStatus">Nhấn "Bắt đầu ghi" để nghe lại phát âm của bạn nha.</span>
               <div style="display:flex;gap:6px;">
                 <button id="btnMicToggle" class="sm-btn" type="button">Bắt đầu ghi</button>
                 <button id="btnMicClear" class="sm-btn" type="button">Xóa</button>
               </div>
             </div>
-            <div class="transcript-box" id="transcriptBox">Nội dung bạn nói sẽ hiển thị tại đây...</div>
+            <div class="transcript-box" id="transcriptBox">Nội dung bạn nói sẽ hiện ở đây nè...</div>
           </div>
         </div>
       </div>
@@ -1879,11 +2188,13 @@
     <section class="glass-card acc-card hide-on-focus" id="accProgress">
       <button class="acc-head" type="button" data-acc="accProgress">
         <span class="acc-head-left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="acc-icon-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.3L20.5 8l-4.2 4.1 1 5.9L12 15.2 6.7 18l1-5.9L3.5 8l5.9-.7z"/></svg>
+          </span>
           <span>Tiến độ luyện tập</span>
           <span class="prog-summary" id="progSummary">0/20 câu</span>
         </span>
-        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="acc-body">
         <div class="acc-inner">
@@ -1902,13 +2213,13 @@
   <aside class="drawer" id="drawerTopics" aria-label="Danh sách 20 chủ đề">
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-head">
-      <h3>Ngân hàng 20 chủ đề</h3>
+      <h3>Sổ tay 20 chủ đề</h3>
       <button class="tool-btn" type="button" data-close-drawer title="Đóng">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="drawer-body">
-      <input type="search" class="search-input" id="topicSearch" placeholder="Tìm chủ đề hoặc nội dung đoạn mẫu..." />
+      <input type="search" class="search-input" id="topicSearch" placeholder="Tìm chủ đề hoặc đoạn mẫu..." />
       <div class="topic-list" id="topicList"></div>
     </div>
   </aside>
@@ -1917,9 +2228,9 @@
   <aside class="drawer" id="drawerSettings" aria-label="Cài đặt">
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-head">
-      <h3>Cài đặt luyện nói</h3>
+      <h3>Cài đặt nhỏ xinh</h3>
       <button class="tool-btn" type="button" data-close-drawer title="Đóng">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="drawer-body">
@@ -1982,7 +2293,7 @@
       </div>
 
       <label class="toggle-row">
-        <span>Âm thanh hiệu ứng</span>
+        <span>Âm thanh hộp nhạc dễ thương</span>
         <span class="switch"><input type="checkbox" id="togSound" /><span class="slider"></span></span>
       </label>
 
@@ -2004,7 +2315,7 @@
 
   <script>
     /* ==========================================================================
-       1. DATA: 20 SPEAKING TOPICS (user-provided questions & sample answers)
+       1. DATA: 20 SPEAKING TOPICS (preserved verbatim from user's version)
        ========================================================================== */
     const TOPICS = [
       {
@@ -2110,12 +2421,12 @@
     ];
 
     /* ==========================================================================
-       2. STATE & LOCALSTORAGE PERSISTENCE
+       2. STATE & LOCALSTORAGE PERSISTENCE (same key so user progress stays safe)
        ========================================================================== */
     const LS_KEY = 'vandap_voices_v4';
     const DEFAULT_STATE = {
       mode: 'quick',        // quick | prep | order
-      filter: 'all',        // all | 1..6 | fav
+      filter: 'all',        // all | fav
       currentId: 1,
       showVi: false,
       sampleOpen: false,
@@ -2172,7 +2483,7 @@
     }
 
     /* ==========================================================================
-       3. WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO URLS)
+       3. SOFT MUSIC-BOX WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO URLS)
        ========================================================================== */
     const sfx = (() => {
       let ctx = null;
@@ -2190,75 +2501,129 @@
           return null;
         }
       }
-      function tone(freq, dur, type = 'sine', gainVal = 0.08, delay = 0) {
+      function chime(freq, dur, gainVal = 0.06, delay = 0) {
         const c = getCtx();
         if (!c) return;
         const t = c.currentTime + delay;
         const osc = c.createOscillator();
+        const over = c.createOscillator();
         const g = c.createGain();
-        osc.type = type;
+        const go = c.createGain();
+
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, t);
+        over.type = 'sine';
+        over.frequency.setValueAtTime(freq * 2, t);
+
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(gainVal, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(gainVal, t + 0.012);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        go.gain.setValueAtTime(0.0001, t);
+        go.gain.exponentialRampToValueAtTime(gainVal * 0.25, t + 0.01);
+        go.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.55);
+
         osc.connect(g);
+        over.connect(go);
         g.connect(c.destination);
+        go.connect(c.destination);
+
         osc.start(t);
+        over.start(t);
         osc.stop(t + dur + 0.02);
+        over.stop(t + dur + 0.02);
       }
       return {
-        tick: (pitch = 1) => tone(460 * pitch, 0.048, 'triangle', 0.048),
-        pop: () => { tone(580, 0.08, 'sine', 0.07); tone(820, 0.11, 'sine', 0.07, 0.05); },
+        tick: (pitch = 1) => chime(587.33 * pitch, 0.08, 0.036),
+        pop: () => { chime(659.25, 0.12, 0.055); chime(987.77, 0.16, 0.05, 0.055); },
+        heart: () => { chime(783.99, 0.14, 0.055); chime(1046.5, 0.18, 0.055, 0.06); chime(1318.5, 0.24, 0.05, 0.12); },
         land: () => {
-          tone(523.25, 0.11, 'sine', 0.07, 0);
-          tone(659.25, 0.13, 'sine', 0.075, 0.055);
-          tone(1046.5, 0.22, 'triangle', 0.08, 0.11);
+          chime(523.25, 0.16, 0.055, 0);
+          chime(659.25, 0.18, 0.055, 0.06);
+          chime(783.99, 0.20, 0.055, 0.12);
+          chime(1046.5, 0.34, 0.062, 0.18);
         },
-        stage: () => { tone(440, 0.12, 'sine', 0.07); tone(660, 0.18, 'sine', 0.08, 0.09); },
-        pip: () => tone(780, 0.09, 'sine', 0.07),
+        stage: () => { chime(523.25, 0.16, 0.055); chime(783.99, 0.22, 0.06, 0.1); },
+        pip: () => chime(880, 0.11, 0.05),
         finish: () => {
-          tone(523.25, 0.14, 'triangle', 0.08, 0);
-          tone(659.25, 0.14, 'triangle', 0.08, 0.1);
-          tone(783.99, 0.18, 'triangle', 0.09, 0.2);
-          tone(1046.5, 0.34, 'sine', 0.09, 0.32);
+          chime(523.25, 0.18, 0.06, 0);
+          chime(659.25, 0.18, 0.06, 0.09);
+          chime(783.99, 0.22, 0.065, 0.18);
+          chime(1046.5, 0.24, 0.07, 0.28);
+          chime(1318.5, 0.42, 0.065, 0.38);
         }
       };
     })();
 
     /* ==========================================================================
-       4. ANIMATED SVG MASCOT & APP/PHONE ICON MANAGER
+       4. KAWAII MOCHI BUNNY MASCOT, CHEER BUBBLE & APP ICON MANAGER
        ========================================================================== */
     const ICON_LS_KEY = 'vandap_custom_icon_v1';
     const DEFAULT_ICON_PATH = 'image_df5506.png';
     let manifestBlobUrl = null;
     let activeIconDataUrl = null;
+    let bubbleTimer = null;
+
+    const CHEER_LINES = [
+      'Cố lên nha~',
+      'Giỏi quá trời luôn!',
+      'Tự tin lên nào~',
+      'You got this!',
+      'Mochi cổ vũ bạn nè!',
+      'Nói thật hay nhé!',
+      'So proud of you~',
+      'Hôm nay xinh xắn quá!'
+    ];
 
     const MASCOT_SVG_MARKUP = `
-      <svg class="mascot-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <svg class="mascot-svg" viewBox="0 0 72 72" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="mGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#2563eb"/>
+          <linearGradient id="mBodyGrad" x1="12" y1="16" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#fce7f3"/>
+          </linearGradient>
+          <linearGradient id="mHpGrad" x1="8" y1="12" x2="64" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f472b6"/>
+            <stop offset="100%" stop-color="#a78bfa"/>
           </linearGradient>
         </defs>
-        <g class="m-body" style="transform-origin:32px 32px;">
-          <rect x="8" y="10" width="48" height="44" rx="18" fill="url(#mGrad)"/>
-          <rect x="14" y="18" width="36" height="24" rx="11" fill="#0f172a" fill-opacity="0.88"/>
-          <circle cx="25" cy="30" r="3.4" fill="#38bdf8"/>
-          <circle cx="39" cy="30" r="3.4" fill="#38bdf8"/>
-          <path d="M27 36.5 Q32 40 37 36.5" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
-          <rect x="4" y="24" width="5" height="14" rx="2.5" fill="#0ea5e9"/>
-          <rect x="55" y="24" width="5" height="14" rx="2.5" fill="#0ea5e9"/>
+        <g class="m-body" style="transform-origin:36px 38px;">
+          <!-- Bunny Ears -->
+          <ellipse cx="25" cy="17" rx="6.5" ry="12" transform="rotate(-14 25 17)" fill="url(#mBodyGrad)" stroke="#f9a8d4" stroke-width="2.4"/>
+          <ellipse cx="25.5" cy="18" rx="3.2" ry="7.2" transform="rotate(-14 25.5 18)" fill="#fbcfe8"/>
+          <ellipse cx="47" cy="17" rx="6.5" ry="12" transform="rotate(14 47 17)" fill="url(#mBodyGrad)" stroke="#f9a8d4" stroke-width="2.4"/>
+          <ellipse cx="46.5" cy="18" rx="3.2" ry="7.2" transform="rotate(14 46.5 18)" fill="#fbcfe8"/>
+          <!-- Pastel Headphone Band -->
+          <path d="M12 37 C12 20, 60 20, 60 37" stroke="url(#mHpGrad)" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Mochi Chubby Face -->
+          <rect x="13" y="21" width="46" height="39" rx="22" fill="url(#mBodyGrad)" stroke="#f9a8d4" stroke-width="2.5"/>
+          <!-- Headphone Ear Cushions -->
+          <rect x="7" y="32" width="8.5" height="16" rx="4.25" fill="url(#mHpGrad)"/>
+          <rect x="56.5" y="32" width="8.5" height="16" rx="4.25" fill="url(#mHpGrad)"/>
+          <!-- Rosy Blush Cheeks -->
+          <ellipse cx="22.5" cy="43.5" rx="4.6" ry="2.7" fill="#fda4af" opacity="0.72"/>
+          <ellipse cx="49.5" cy="43.5" rx="4.6" ry="2.7" fill="#fda4af" opacity="0.72"/>
+          <!-- Shiny Blinking Eyes -->
+          <g class="m-eye-group">
+            <circle cx="27.5" cy="37.5" r="3.4" fill="#4c3361"/>
+            <circle cx="26.4" cy="36.2" r="1.3" fill="#ffffff"/>
+            <circle cx="44.5" cy="37.5" r="3.4" fill="#4c3361"/>
+            <circle cx="43.4" cy="36.2" r="1.3" fill="#ffffff"/>
+          </g>
+          <!-- Cute Cat/Bunny Smile -->
+          <path d="M31.5 42.5 Q33.8 45.2 36 42.7 Q38.2 45.2 40.5 42.5" stroke="#4c3361" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </g>
       </svg>
     `;
 
+    const MASCOT_BADGE_MARKUP = `
+      <span class="mascot-badge" aria-hidden="true">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+      </span>
+    `;
+
     function loadCustomIcon() {
-      try {
-        return localStorage.getItem(ICON_LS_KEY);
-      } catch (err) {
-        return null;
-      }
+      try { return localStorage.getItem(ICON_LS_KEY); } catch (err) { return null; }
     }
 
     function saveCustomIcon(dataUrl) {
@@ -2266,7 +2631,7 @@
         if (dataUrl) localStorage.setItem(ICON_LS_KEY, dataUrl);
         else localStorage.removeItem(ICON_LS_KEY);
       } catch (err) {
-        showToast('Ảnh hơi lớn, đã áp dụng tạm thời cho phiên hiện tại.');
+        showToast('Ảnh hơi lớn, đã áp dụng tạm cho phiên này nhé.');
       }
     }
 
@@ -2283,8 +2648,8 @@
           short_name: 'Vấn Đáp',
           start_url: '.',
           display: 'standalone',
-          background_color: '#071124',
-          theme_color: '#0ea5e9',
+          background_color: '#fff5f9',
+          theme_color: '#f472b6',
           icons: [
             { src: absIcon, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
             { src: absIcon, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -2300,7 +2665,7 @@
 
     function renderFallbackMascot() {
       const el = document.getElementById('mascot');
-      if (el) el.innerHTML = MASCOT_SVG_MARKUP;
+      if (el) el.innerHTML = MASCOT_SVG_MARKUP + MASCOT_BADGE_MARKUP;
       const prev = document.getElementById('iconPreview');
       if (prev) prev.innerHTML = MASCOT_SVG_MARKUP;
     }
@@ -2321,7 +2686,7 @@
       const testImg = new Image();
       testImg.onload = () => {
         if (el) {
-          el.innerHTML = `<img class="mascot-img m-body" src="${iconHref}" alt="Vấn Đáp Voices Icon" />`;
+          el.innerHTML = `<img class="mascot-img m-body" src="${iconHref}" alt="Vấn Đáp Voices Icon" />` + MASCOT_BADGE_MARKUP;
         }
         if (prev) {
           prev.innerHTML = `<img src="${iconHref}" alt="Icon xem trước" />`;
@@ -2335,7 +2700,7 @@
 
     function processIconFile(file) {
       if (!file || !file.type.startsWith('image/')) {
-        showToast('Vui lòng chọn tệp hình ảnh hợp lệ.');
+        showToast('Vui lòng chọn tệp hình ảnh hợp lệ nhé.');
         return;
       }
       const reader = new FileReader();
@@ -2347,7 +2712,6 @@
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
-          // Center-crop to a clean square so landscape photos fill the app icon nicely
           const minSide = Math.min(img.width, img.height);
           const sx = (img.width - minSide) / 2;
           const sy = (img.height - minSide) / 2;
@@ -2355,9 +2719,9 @@
           const pngUrl = canvas.toDataURL('image/png', 0.92);
           saveCustomIcon(pngUrl);
           applyAppIcon(pngUrl);
-          showToast('Đã cập nhật icon cho Web & Điện thoại!');
+          showToast('Đã đổi icon xinh xắn cho Web & Điện thoại!');
         };
-        img.onerror = () => showToast('Không thể đọc ảnh này.');
+        img.onerror = () => showToast('Không thể đọc ảnh này rồi.');
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
@@ -2371,10 +2735,10 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        showToast('Đã tải icon vuông 512×512 (image_df5506.png).');
+        showToast('Đã tải icon vuông 512×512 (image_df5506.png)!');
         return;
       }
-      showToast('Hãy bấm "Chọn ảnh" trước để tạo bản cắt vuông 512×512.');
+      showToast('Bấm "Chọn ảnh" trước để tạo bản cắt vuông 512×512 nhé.');
     }
 
     function renderMascot() {
@@ -2386,8 +2750,17 @@
       if (el) el.dataset.state = st;
     }
 
+    function showMascotCheer(customText) {
+      const b = document.getElementById('mascotBubble');
+      if (!b) return;
+      b.textContent = customText || CHEER_LINES[Math.floor(Math.random() * CHEER_LINES.length)];
+      b.classList.add('show');
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => b.classList.remove('show'), 2100);
+    }
+
     /* ==========================================================================
-       5. PARTICLE / CONFETTI CANVAS
+       5. KAWAII HEART, STAR & SPARKLE PARTICLE CANVAS
        ========================================================================== */
     const fxCanvas = document.getElementById('fxCanvas');
     const fxCtx = fxCanvas.getContext('2d');
@@ -2399,19 +2772,47 @@
       fxCanvas.height = window.innerHeight;
     }
 
-    function spawnParticles(x, y, count = 24, colors = ['#fbbf24', '#38bdf8', '#2563eb', '#10b981']) {
+    function drawHeart(ctx, size) {
+      const s = size * 0.65;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.45);
+      ctx.bezierCurveTo(-s * 1.15, -s * 0.35, -s * 0.95, -s * 1.35, 0, -s * 0.52);
+      ctx.bezierCurveTo(s * 0.95, -s * 1.35, s * 1.15, -s * 0.35, 0, s * 0.45);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSparkle(ctx, size) {
+      const r = size * 0.85;
+      const ir = r * 0.32;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.lineTo(ir, -ir);
+      ctx.lineTo(r, 0);
+      ctx.lineTo(ir, ir);
+      ctx.lineTo(0, r);
+      ctx.lineTo(-ir, ir);
+      ctx.lineTo(-r, 0);
+      ctx.lineTo(-ir, -ir);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function spawnParticles(x, y, count = 24, colors = ['#f472b6', '#fb7185', '#c084fc', '#7dd3fc', '#fde047']) {
+      const shapes = ['heart', 'sparkle', 'circle'];
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const speed = 2.6 + Math.random() * 5.2;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
+        const speed = 2.4 + Math.random() * 5.0;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2.2,
-          size: 4 + Math.random() * 4.5,
+          vy: Math.sin(angle) * speed - 2.6,
+          size: 6 + Math.random() * 5.5,
+          shape: shapes[i % shapes.length],
           color: colors[i % colors.length],
           alpha: 1,
-          rot: Math.random() * Math.PI,
-          vrot: (Math.random() - 0.5) * 0.25
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.16
         });
       }
       if (!fxRaf) animateFx();
@@ -2423,15 +2824,22 @@
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.16;
-        p.alpha -= 0.018;
+        p.vy += 0.13;
+        p.vx *= 0.99;
+        p.alpha -= 0.016;
         p.rot += p.vrot;
         fxCtx.save();
         fxCtx.globalAlpha = Math.max(0, p.alpha);
         fxCtx.translate(p.x, p.y);
         fxCtx.rotate(p.rot);
         fxCtx.fillStyle = p.color;
-        fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        if (p.shape === 'heart') drawHeart(fxCtx, p.size);
+        else if (p.shape === 'sparkle') drawSparkle(fxCtx, p.size);
+        else {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
         fxCtx.restore();
       }
       if (particles.length > 0) {
@@ -2462,6 +2870,8 @@
       const pref = state.settings.theme;
       const isDark = pref === 'dark' || (pref === 'auto' && darkMQ.matches);
       document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', isDark ? '#181126' : '#f472b6');
     }
 
     function applyFont() {
@@ -2482,7 +2892,7 @@
       if (!pill || !active) return;
       if (instant) pill.style.transition = 'none';
       pill.style.width = active.offsetWidth + 'px';
-      pill.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+      pill.style.transform = `translateX(${active.offsetLeft - 5}px)`;
       if (instant) {
         pill.offsetHeight;
         pill.style.transition = '';
@@ -2532,12 +2942,12 @@
     function renderUnitChips() {
       const wrap = document.getElementById('unitChips');
       const chips = [
-        { val: 'all', label: 'Tất cả (20)', color: null },
-        { val: 'fav', label: `★ Yêu thích (${state.favs.length})`, color: '#f59e0b' }
+        { val: 'all', label: 'Tất cả (20)', color: '#a78bfa' },
+        { val: 'fav', label: `Yêu thích (${state.favs.length})`, color: '#fb7185' }
       ];
       wrap.innerHTML = chips.map(c => `
         <button class="chip ${String(state.filter) === c.val ? 'active' : ''}" type="button" data-filter="${c.val}">
-          ${c.color ? `<span class="chip-dot" style="background:${c.color}"></span>` : ''}
+          <span class="chip-dot" style="background:${c.color}"></span>
           <span>${c.label}</span>
         </button>
       `).join('');
@@ -2546,7 +2956,7 @@
         btn.addEventListener('click', () => {
           const f = btn.dataset.filter;
           if (f === 'fav' && state.favs.length === 0) {
-            showToast('Bạn chưa đánh dấu sao câu hỏi nào.');
+            showToast('Bạn chưa thả tim câu hỏi nào nè.');
             return;
           }
           state.filter = f;
@@ -2563,9 +2973,7 @@
 
     function renderQuestion() {
       const q = getCurrentTopic();
-
-      document.getElementById('qNum').textContent = `#${String(q.id).padStart(2, '0')}`;
-
+      document.getElementById('qNumText').textContent = `#${String(q.id).padStart(2, '0')}`;
       document.getElementById('qen').textContent = q.en;
 
       const favBtn = document.getElementById('btnFav');
@@ -2573,16 +2981,15 @@
       favBtn.classList.toggle('starred', isFav);
       favBtn.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
 
-      // Render full-paragraph sample answer panel
+      // Render sample answer panel
       stopSampleSpeech();
       document.getElementById('sampleEn').textContent = q.sampleEn;
 
       document.getElementById('sampleArea').classList.toggle('open', !!state.sampleOpen);
       document.getElementById('btnToggleSample').setAttribute('aria-expanded', String(!!state.sampleOpen));
-      document.getElementById('sampleToggleLabel').textContent = state.sampleOpen ? 'Ẩn đoạn gợi ý mẫu' : 'Xem đoạn gợi ý mẫu';
+      document.getElementById('sampleToggleLabel').textContent = state.sampleOpen ? 'Thu gọn gợi ý' : 'Mở gợi ý xinh xắn';
 
       document.getElementById('btnSampleSpeed').textContent = state.sampleRate === 0.85 ? '0.85x' : '1.0x';
-
       document.getElementById('drawLabel').textContent = state.mode === 'order' ? 'Câu tiếp theo' : 'Quay câu mới';
       renderTopicList(document.getElementById('topicSearch').value);
     }
@@ -2623,7 +3030,7 @@
 
       const pool = getFilteredTopics();
       if (pool.length <= 1) {
-        showToast('Chỉ có 1 câu hỏi trong bộ lọc hiện tại.');
+        showToast('Chỉ có 1 câu hỏi trong mục này thôi nè.');
         return;
       }
 
@@ -2632,6 +3039,7 @@
       const qStageEl = document.querySelector('#cue .q-stage');
       const qenEl = document.getElementById('qen');
       const qNumEl = document.getElementById('qNum');
+      const qNumTextEl = document.getElementById('qNumText');
       const diceEl = document.getElementById('diceIcon');
       const btnDrawEl = document.getElementById('btnDraw');
       const sampleBodyEl = document.querySelector('#sampleArea .sample-body');
@@ -2658,7 +3066,7 @@
         return;
       }
 
-      // Pick target topic (preferring unpracticed topics if enabled)
+      // Prefer unpracticed topics if enabled
       let candidates = pool.filter(t => t.id !== state.currentId);
       if (state.settings.preferNew) {
         const unpracticed = candidates.filter(t => !(state.counts[t.id] > 0));
@@ -2666,7 +3074,6 @@
       }
       const target = candidates[Math.floor(Math.random() * candidates.length)];
 
-      // Realistic ease-out deceleration schedule (ms per reel step)
       const delays = [44, 50, 58, 68, 82, 100, 125, 158, 200, 255];
       let step = 0;
       let lastShownId = state.currentId;
@@ -2679,16 +3086,14 @@
       diceEl.classList.add('rolling');
       btnDrawEl.classList.add('is-spinning');
 
-      // Engage spotlight focus on the spinning question card
       spinPillEl.classList.remove('done');
-      spinPillTextEl.textContent = 'Đang quay câu hỏi & đoạn mẫu...';
+      spinPillTextEl.textContent = 'Đang chọn câu dễ thương cho bạn...';
       document.body.classList.add('spin-focus');
 
       const rectBefore = cueEl.getBoundingClientRect();
       const tallCard = rectBefore.height > window.innerHeight * 0.82;
       cueEl.scrollIntoView({ behavior: 'smooth', block: tallCard ? 'start' : 'center' });
 
-      // Lock element heights during reel frames to prevent vertical layout jitter
       if (qStageEl) qStageEl.style.minHeight = qStageEl.offsetHeight + 'px';
       if (state.sampleOpen && sampleBodyEl) {
         sampleBodyEl.style.height = sampleBodyEl.offsetHeight + 'px';
@@ -2697,7 +3102,6 @@
 
       function runStep() {
         if (step < delays.length) {
-          // Pick a different random preview topic for each frame of the reel
           const previewPool = pool.filter(t => t.id !== lastShownId);
           const rnd = previewPool[Math.floor(Math.random() * previewPool.length)] || pool[0];
           lastShownId = rnd.id;
@@ -2710,23 +3114,20 @@
           qenEl.style.setProperty('--slot-blur', blurPx);
 
           qenEl.textContent = rnd.en;
-          qNumEl.textContent = `#${String(rnd.id).padStart(2, '0')}`;
+          qNumTextEl.textContent = `#${String(rnd.id).padStart(2, '0')}`;
 
           triggerAnimClass(qenEl, 'slot-tick');
           triggerAnimClass(qNumEl, 'slot-pop');
 
-          // Synchronized spinning reel for the sample paragraph panel
           if (state.sampleOpen) {
             sampleEnEl.style.setProperty('--slot-dur', durStr);
             sampleEnEl.style.setProperty('--slot-blur', blurPx);
             sampleEnEl.textContent = rnd.sampleEn;
             triggerAnimClass(sampleEnEl, 'slot-tick');
-
           } else {
-            // Even while collapsed, roll a clean snippet inside the toggle button
             const rawSnippet = rnd.sampleEn.replace(/\s+/g, ' ').trim();
-            const shortSnippet = rawSnippet.length > 48
-              ? rawSnippet.slice(0, 48).replace(/\s+\S*$/, '') + '…'
+            const shortSnippet = rawSnippet.length > 46
+              ? rawSnippet.slice(0, 46).replace(/\s+\S*$/, '') + '…'
               : rawSnippet;
             sampleToggleLblEl.style.setProperty('--slot-dur', durStr);
             sampleToggleLblEl.style.setProperty('--slot-blur', blurPx);
@@ -2734,8 +3135,7 @@
             triggerAnimClass(sampleToggleLblEl, 'slot-tick');
           }
 
-          // Rising-then-settling pitch for tactile wheel feel
-          const pitch = 0.88 + (step / delays.length) * 0.42;
+          const pitch = 0.88 + (step / delays.length) * 0.44;
           sfx.tick(pitch);
 
           step++;
@@ -2743,7 +3143,7 @@
           return;
         }
 
-        // Final landing lock-in
+        // Landing reveal
         isSpinning = false;
         releaseSpinLocks();
         cueEl.classList.remove('spinning');
@@ -2768,14 +3168,12 @@
 
         sfx.land();
 
-        // Sparkle burst along the top edge of the spotlighted card
         const rect = cueCardEl.getBoundingClientRect();
-        spawnParticles(rect.left + rect.width * 0.5, rect.top + 26, 22, ['#38bdf8', '#6366f1', '#f472b6', '#fbbf24']);
-        if (navigator.vibrate) navigator.vibrate(25);
+        spawnParticles(rect.left + rect.width * 0.5, rect.top + 28, 24);
+        if (navigator.vibrate) navigator.vibrate(22);
 
-        // Hold spotlight briefly on reveal before smoothly returning full screen
         spinPillEl.classList.add('done');
-        spinPillTextEl.textContent = `Đã chốt câu #${String(target.id).padStart(2, '0')}!`;
+        spinPillTextEl.textContent = `Chốt đơn câu #${String(target.id).padStart(2, '0')}!`;
         spinFocusTimer = setTimeout(clearSpinFocus, 780);
 
         if (state.settings.autoRead) {
@@ -2799,13 +3197,13 @@
       const btn = document.getElementById('btnSampleListen');
       if (btn) {
         btn.classList.remove('active');
-        document.getElementById('sampleListenLbl').textContent = 'Nghe đoạn mẫu';
+        document.getElementById('sampleListenLbl').textContent = 'Nghe mẫu';
       }
     }
 
     function speakCurrentQuestion() {
       if (!('speechSynthesis' in window)) {
-        showToast('Trình duyệt không hỗ trợ đọc giọng nói.');
+        showToast('Trình duyệt chưa hỗ trợ đọc giọng nói rồi.');
         return;
       }
       stopSampleSpeech();
@@ -2826,7 +3224,7 @@
 
     function toggleSampleSpeech() {
       if (!('speechSynthesis' in window)) {
-        showToast('Trình duyệt không hỗ trợ đọc giọng nói.');
+        showToast('Trình duyệt chưa hỗ trợ đọc giọng nói rồi.');
         return;
       }
       if (isSpeakingSample) {
@@ -2860,15 +3258,15 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Đã sao chép đoạn gợi ý mẫu!');
+        showToast('Đã sao chép đoạn mẫu rùi nha!');
       } catch (err) {
-        showToast('Không thể sao chép tự động.');
+        showToast('Không thể sao chép tự động được.');
       }
       document.body.removeChild(ta);
     }
 
     /* ==========================================================================
-       11. TIMER ENGINE (CLEAN PREP TIMER + SPEAK TIMER)
+       11. TIMER ENGINE
        ========================================================================== */
     const timerState = {
       running: false,
@@ -2893,10 +3291,10 @@
       const lbl = document.getElementById('runLabel');
       btn.classList.toggle('running', running);
       if (running) {
-        icon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
-        lbl.textContent = 'Dừng lại';
+        icon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="3.5"/>';
+        lbl.textContent = 'Dừng chút xíu';
       } else {
-        icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        icon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
         lbl.textContent = 'Bắt đầu nói';
       }
     }
@@ -2929,7 +3327,7 @@
       stageEl.dataset.phase = phase;
       stageEl.classList.remove('urgent');
       document.getElementById('phaseText').textContent =
-        phase === 'prep' ? 'Chuẩn bị ý tưởng' : phase === 'speak' ? 'Đang nói' : 'Sẵn sàng';
+        phase === 'prep' ? 'Nghĩ ý chút xíu nha...' : phase === 'speak' ? 'Tự tin nói nào!' : 'Sẵn sàng rùi nè~';
 
       setMascotState(phase);
       if (phase === 'speak') sfx.stage();
@@ -2979,7 +3377,7 @@
       const stageEl = document.getElementById('stage');
       stageEl.dataset.phase = 'done';
       stageEl.classList.remove('urgent');
-      document.getElementById('phaseText').textContent = 'Hoàn thành xuất sắc!';
+      document.getElementById('phaseText').textContent = 'Xuất sắc luôn á!';
       document.getElementById('barFill').style.width = '100%';
 
       const qid = state.currentId;
@@ -2989,10 +3387,11 @@
       renderTopicList(document.getElementById('topicSearch').value);
 
       setMascotState('done');
+      showMascotCheer('Giỏi quá trời!');
       sfx.finish();
       if (navigator.vibrate) navigator.vibrate([40, 60, 80]);
-      spawnParticles(window.innerWidth * 0.5, window.innerHeight * 0.42, 46, ['#3b82f6', '#10b981', '#fbbf24', '#ec4899', '#818cf8']);
-      showToast('Tuyệt vời! Bạn đã hoàn thành trọn vẹn lượt nói.');
+      spawnParticles(window.innerWidth * 0.5, window.innerHeight * 0.42, 48, ['#fb7185', '#f472b6', '#c084fc', '#7dd3fc', '#fde047', '#34d399']);
+      showToast('Giỏi quá trời! Bạn đã hoàn thành một lượt rùi nè!');
 
       setTimeout(() => {
         if (!timerState.running) setMascotState('idle');
@@ -3009,11 +3408,11 @@
       const stageEl = document.getElementById('stage');
       stageEl.dataset.phase = 'idle';
       stageEl.classList.remove('urgent');
-      document.getElementById('phaseText').textContent = 'Sẵn sàng';
+      document.getElementById('phaseText').textContent = 'Sẵn sàng rùi nè~';
       document.getElementById('clock').textContent = formatClock(state.settings.speakTime);
       document.getElementById('barFill').style.width = '0%';
       setMascotState('idle');
-      if (showMsg) showToast('Đã dừng đồng hồ.');
+      if (showMsg) showToast('Nghỉ tay chút xíu rồi nói tiếp nha!');
     }
 
     /* ==========================================================================
@@ -3054,7 +3453,7 @@
         recording = false;
         btn.classList.remove('active');
         btn.textContent = 'Bắt đầu ghi';
-        status.textContent = 'Không thể truy cập micro hoặc đã dừng.';
+        status.textContent = 'Chưa mở được micro hoặc đã tạm dừng.';
       };
 
       rec.onend = () => {
@@ -3069,25 +3468,25 @@
           rec.stop();
           btn.classList.remove('active');
           btn.textContent = 'Bắt đầu ghi';
-          status.textContent = 'Đã tạm dừng ghi âm.';
+          status.textContent = 'Đã tạm dừng ghi âm rồi.';
         } else {
           try {
             recording = true;
             rec.start();
             btn.classList.add('active');
             btn.textContent = 'Dừng ghi';
-            status.textContent = 'Đang lắng nghe tiếng Anh (en-US)...';
+            status.textContent = 'Đang chăm chú lắng nghe (en-US)...';
             if (!finalText) box.textContent = '';
           } catch (err) {
             recording = false;
-            status.textContent = 'Không thể khởi động micro.';
+            status.textContent = 'Không thể khởi động micro rồi.';
           }
         }
       });
 
       document.getElementById('btnMicClear').addEventListener('click', () => {
         finalText = '';
-        box.textContent = 'Nội dung bạn nói sẽ hiển thị tại đây...';
+        box.textContent = 'Nội dung bạn nói sẽ hiện ở đây nè...';
       });
     }
 
@@ -3098,14 +3497,22 @@
       const doneTotal = TOPICS.filter(t => (state.counts[t.id] || 0) > 0).length;
       document.getElementById('progSummary').textContent = `${doneTotal}/${TOPICS.length} câu`;
 
-      const listEl = document.getElementById('progList');
       const pct = Math.round((doneTotal / TOPICS.length) * 100);
+      let cheer = 'Mở màn nhẹ nhàng câu đầu tiên nhé!';
+      if (doneTotal === TOPICS.length) cheer = 'Wow! Bạn chinh phục trọn 20/20 chủ đề luôn rồi!';
+      else if (doneTotal >= 15) cheer = 'Sắp về đích rồi nè, cố thêm chút nữa thôi!';
+      else if (doneTotal >= 10) cheer = 'Đi được hơn nửa chặng đường rồi, giỏi quá!';
+      else if (doneTotal >= 1) cheer = `Bạn đã hoàn thành ${pct}% rồi, tiếp tục phát huy nha!`;
+
+      const listEl = document.getElementById('progList');
       listEl.innerHTML = `
         <div class="prog-row">
           <span class="prog-name">20 chủ đề đã luyện</span>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:var(--primary-1)"></div></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
           <span class="prog-val">${doneTotal}/${TOPICS.length}</span>
-        </div>`;
+        </div>
+        <p class="prog-cheer">${cheer}</p>
+      `;
     }
 
     function renderTopicList(query = '') {
@@ -3116,7 +3523,7 @@
       );
 
       if (!list.length) {
-        wrap.innerHTML = '<div style="text-align:center;color:var(--text-3);font-size:0.86rem;padding:24px 0;">Không tìm thấy chủ đề phù hợp.</div>';
+        wrap.innerHTML = '<div style="text-align:center;color:var(--text-3);font-size:0.88rem;font-weight:700;padding:24px 0;">Chưa tìm thấy chủ đề phù hợp nè.</div>';
         return;
       }
 
@@ -3125,15 +3532,15 @@
         const fav = state.favs.includes(t.id);
         return `
           <div class="topic-item ${t.id === state.currentId ? 'current' : ''}" data-pick="${t.id}">
-            <span class="topic-num" style="background:var(--primary-soft);color:var(--primary-2)">#${String(t.id).padStart(2, '0')}</span>
+            <span class="topic-num" style="background:var(--primary-soft);color:var(--primary-deep)">#${String(t.id).padStart(2, '0')}</span>
             <div class="topic-main">
               <div class="topic-en">${escapeHtml(t.en)}</div>
               <button class="topic-preview-btn" type="button" data-preview="${t.id}">Xem đoạn mẫu</button>
               <div class="topic-preview-box">${escapeHtml(t.sampleEn)}</div>
             </div>
             <div class="topic-meta">
-              ${fav ? '<span style="color:#f59e0b">★</span>' : ''}
-              ${cnt > 0 ? `<span style="color:var(--success);font-weight:700">${cnt}×</span>` : ''}
+              ${fav ? '<span style="color:#fb7185" title="Yêu thích"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>' : ''}
+              ${cnt > 0 ? `<span style="color:var(--success)">${cnt}×</span>` : ''}
             </div>
           </div>
         `;
@@ -3144,7 +3551,7 @@
           e.stopPropagation();
           const item = btn.closest('.topic-item');
           const exp = item.classList.toggle('expanded');
-          btn.textContent = exp ? 'Ẩn đoạn mẫu' : 'Xem đoạn mẫu';
+          btn.textContent = exp ? 'Thu gọn' : 'Xem đoạn mẫu';
         });
       });
 
@@ -3156,13 +3563,13 @@
           saveState();
           renderQuestion();
           closeDrawers();
-          showToast(`Đã chuyển sang câu #${state.currentId}`);
+          showToast(`Chuyển sang câu #${state.currentId} rùi nha!`);
         });
       });
     }
 
     /* ==========================================================================
-       14. DRAWERS, SETTINGS SYNC & 3D CARD TILT
+       14. DRAWERS, SETTINGS SYNC, 3D CARD TILT & SWIPE
        ========================================================================== */
     function openDrawer(id) {
       clearSpinFocus();
@@ -3216,7 +3623,6 @@
 
       card.addEventListener('touchstart', e => {
         if (isSpinning || e.touches.length !== 1) return;
-        // Let users freely scroll/select text inside the expanded sample sheet
         if (e.target.closest('.sample-sheet') || e.target.closest('button')) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
@@ -3281,7 +3687,7 @@
       saveState();
       renderProgress();
       renderTopicList(document.getElementById('topicSearch').value);
-      showToast('Đã đặt lại toàn bộ tiến độ luyện tập.');
+      showToast('Đã đặt lại tiến độ luyện tập rồi nhé.');
     });
 
     // Custom App & Phone Icon controls
@@ -3297,7 +3703,7 @@
     document.getElementById('btnResetIcon').addEventListener('click', () => {
       saveCustomIcon(null);
       applyAppIcon(DEFAULT_ICON_PATH);
-      showToast('Đã khôi phục icon mặc định.');
+      showToast('Đã khôi phục Mochi mặc định rồi!');
     });
 
     document.getElementById('btnOpenTopics').addEventListener('click', () => openDrawer('drawerTopics'));
@@ -3334,22 +3740,23 @@
       } else {
         state.favs.push(id);
         const r = e.currentTarget.getBoundingClientRect();
-        spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 18, ['#fbbf24', '#f59e0b', '#fef08a']);
-        sfx.pop();
+        spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 20, ['#fb7185', '#f472b6', '#fbcfe8', '#fde047']);
+        sfx.heart();
+        showToast('Đã thả tim cho câu hỏi này rùi!');
       }
       saveState();
       renderUnitChips();
       renderQuestion();
     });
 
-    // Interactive Sample Paragraph Panel controls
+    // Sample Paragraph Panel controls
     document.getElementById('btnToggleSample').addEventListener('click', () => {
       if (isSpinning) return;
       state.sampleOpen = !state.sampleOpen;
       saveState();
       document.getElementById('sampleArea').classList.toggle('open', state.sampleOpen);
       document.getElementById('btnToggleSample').setAttribute('aria-expanded', String(state.sampleOpen));
-      document.getElementById('sampleToggleLabel').textContent = state.sampleOpen ? 'Ẩn đoạn gợi ý mẫu' : 'Xem đoạn gợi ý mẫu';
+      document.getElementById('sampleToggleLabel').textContent = state.sampleOpen ? 'Thu gọn gợi ý' : 'Mở gợi ý xinh xắn';
     });
     document.getElementById('btnSampleListen').addEventListener('click', toggleSampleSpeech);
     document.getElementById('btnSampleSpeed').addEventListener('click', () => {
@@ -3364,9 +3771,10 @@
     document.getElementById('btnSampleCopy').addEventListener('click', copySampleParagraph);
 
     document.getElementById('mascot').addEventListener('click', () => {
-      sfx.pop();
+      sfx.heart();
       const r = document.getElementById('mascot').getBoundingClientRect();
-      spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 14);
+      spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 16);
+      showMascotCheer();
     });
 
     // Keyboard shortcuts (Space = Timer, Enter = Next/Shuffle, Esc = Close drawers / Exit Focus)
@@ -3421,6 +3829,8 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => refreshAllPills(true));
       }
+      // Subtle warm welcome greeting from Mochi
+      setTimeout(() => showMascotCheer('Học vui nha~'), 900);
     };
   </script>
 </body>
